@@ -87,7 +87,7 @@ export function quoteLinesByCategory(lines: QuoteLine[]): {
 }
 
 export function mailtoForQuote(lines: QuoteLine[], total: number): string {
-  const subject = `BulgariTech × Bright Data — custom quote (${formatEur(total)})`;
+  const subject = `BulgariTech DevRel — custom quote (${formatEur(total)})`;
   const body = [
     "Hello,",
     "",

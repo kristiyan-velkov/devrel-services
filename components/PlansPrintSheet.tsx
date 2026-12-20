@@ -3,6 +3,8 @@ import {
   formatEur,
   identity,
   includedInEveryPlan,
+  planCommercialLede,
+  planCommercialTermsLine,
   planLines,
   planOrder,
   plans,
@@ -18,9 +20,9 @@ export function PlansPrintSheet() {
       </p>
       <h1 className="plans-print__title">What is included — and what is not</h1>
       <p className="plans-print__lede">
-        {identity.company} for {identity.counterparty} · {identity.termLong} · quantities for the full{" "}
-        {TERM_MONTHS}-month term. Each plan includes the previous one. Plan 2 Growth is recommended.
-        “Not included” means that plan does not contain the line.
+        {identity.company} for {identity.counterparty} · {identity.termLong} ·{" "}
+        {planCommercialLede} Plan 2 Growth is recommended. “Not included” means
+        that plan does not contain the line.
       </p>
 
       <table>
@@ -46,7 +48,9 @@ export function PlansPrintSheet() {
             <tr key={line.id}>
               <th scope="row">{line.label}</th>
               {planOrder.map((id) => (
-                <td key={id}>{compareQuantityLabel(line.id, line.quantities[id])}</td>
+                <td key={id}>
+                  {compareQuantityLabel(line.id, line.quantities[id])}
+                </td>
               ))}
             </tr>
           ))}
@@ -70,8 +74,9 @@ export function PlansPrintSheet() {
       </table>
 
       <p className="plans-print__note">
-        Hackathon prize pools are provided by Bright Data and are not in the fee. Conference fees
-        are fee-only. {identity.email}
+        {planCommercialTermsLine}. Hackathon prize pools are provided by the
+        client and are not in the fee. Conference fees are fee-only.{" "}
+        {identity.email}
       </p>
     </div>
   );

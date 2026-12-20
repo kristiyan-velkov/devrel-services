@@ -12,7 +12,6 @@ export const primaryNav: NavLink[] = [
   { href: "/conferences", label: "Conferences" },
   { href: "/plans", label: "Plans" },
   { href: "/services", label: "Services" },
-  { href: "/calendar", label: "Calendar" },
 ];
 
 export function navLinkIsActive(pathname: string, link: NavLink): boolean {

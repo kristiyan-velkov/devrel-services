@@ -1,9 +1,9 @@
 /**
- * BulgariTech × Bright Data — proposal content and commercial figures.
+ * BulgariTech — vendor-neutral DevRel proposal content and commercial figures.
  *
- * Source of truth: BulgariTech_BrightData_Plan_Nov2026-Mar2027 workbook
- * (tabs: Agreed Services, Speaking Track Record, Additional Services, Plans,
- * Publishing Plan), dated 1 November 2026.
+ * RocketRide DevRel plan Jan–Jun 2027 (customise per client).
+ * Commercial figures and scope lines live in this file; derived totals must not
+ * be duplicated in components.
  *
  * Edit prices, quantities and copy here. Plan totals, savings and audience
  * sums are derived — do not hard-code them in components.
@@ -11,18 +11,18 @@
  * Do not add tax or net-of-tax calculations. Prices stay gross EUR as quoted.
  */
 
-export const TERM_MONTHS = 5;
+export const TERM_MONTHS = 12;
 
 export const identity = {
   person: "Kristiyan Velkov",
   company: "BulgariTech EOOD",
-  counterparty: "Bright Data Ltd.",
+  counterparty: "RocketRide",
   email: "info.bulgaritech@gmail.com",
-  dateLabel: "1 November 2026",
-  dateIso: "2026-11-01",
-  termLabel: "Nov 2026 – Mar 2027",
-  termLong: "November 2026 – March 2027",
-  pilotLabel: "1 Oct – 31 Dec 2026",
+  dateLabel: "15 January 2027",
+  dateIso: "2027-01-15",
+  termLabel: "12-month term",
+  termLong:
+    "Twelve months from mutual signature (January – December 2027 quoted here)",
 } as const;
 
 export const socialLinks = {
@@ -34,7 +34,7 @@ export const socialLinks = {
   x: { label: "X.com", href: "https://x.com/krisvelkov" },
   website: { label: "Website", href: "https://kristiyanvelkov.com/" },
   frontendWorld: {
-    label: "Front-end World",
+    label: "Frontend World",
     href: "https://www.linkedin.com/company/frontend-world-newsletter",
   },
 } as const;
@@ -47,19 +47,6 @@ export const profiles = [
   socialLinks.website,
 ] as const;
 
-export const competitors = [
-  "Oxylabs",
-  "Decodo",
-  "Smartproxy",
-  "NetNut",
-  "SOAX",
-  "Webshare",
-  "IPRoyal",
-  "Zyte",
-  "Apify",
-  "ScraperAPI",
-] as const;
-
 /** Blog, newsletter, and social footprint (headline reach — not deduplicated unique people). */
 export const contentSocialReach = {
   newsletterAnnual: 250_000,
@@ -69,7 +56,7 @@ export const contentSocialReach = {
   /** Hero, meta, and OG — newsletter plus blog and social footprint. */
   headlineTotal: 300_000,
   headlineChannels:
-    "Front-end World newsletter, Medium, LinkedIn, and Front-end World social",
+    "Frontend World newsletter, Medium, LinkedIn, and Frontend World social",
 } as const;
 
 export function totalContentSocialReach(): number {
@@ -90,11 +77,11 @@ export function formatContentSocialReachHeadline(): string {
 
 export const meta = {
   title:
-    "BulgariTech × Bright Data — DevRel Partnership Proposal (Nov 2026 – Mar 2027)",
-  shortTitle: "BulgariTech × Bright Data — DevRel Proposal",
-  description: `Proposal from Kristiyan Velkov and BulgariTech EOOD to put Bright Data in front of ${formatContentSocialReachHeadline()} people across newsletter, blog posts, and social media from November 2026 to March 2027. Four cumulative plans from €5,000 to €20,000 a month. Plan 2, Growth, is recommended.`,
+    "BulgariTech — DevRel Partnership Proposal for RocketRide (12-month term)",
+  shortTitle: "BulgariTech — DevRel Proposal",
+  description: `Proposal from Kristiyan Velkov and BulgariTech EOOD for RocketRide: MCP/plugin discoverability, RocketRide 4.0 named-pipe demos, and Q1 Agent Swarms — in front of ${formatContentSocialReachHeadline()} people across newsletter, blog, and social. Four cumulative plans at €5,000, €10,000, €15,000, and €22,000 per month for a 12-month term. Plan 2, Growth, is recommended.`,
   ogAlt:
-    "BulgariTech proposal for a Bright Data DevRel partnership, November 2026 to March 2027. Plan 2 Growth is recommended.",
+    "BulgariTech DevRel partnership proposal for RocketRide — 12-month term. Plan 2 Growth is recommended.",
 } as const;
 
 export type ServiceCategory =
@@ -114,13 +101,19 @@ export type Service = {
   unit: string;
   price: number;
   category: ServiceCategory;
+  /** À la carte calculator on /services. Plans still price this via plan lines. */
+  calculator?: boolean;
 };
+
+export function isCalculatorService(service: Service): boolean {
+  return service.calculator !== false;
+}
 
 export const serviceCategories: { id: ServiceCategory; blurb: string }[] = [
   {
     id: "Conferences",
     blurb:
-      "Bright Data brand on stage in front of 3,000+ developers. WeAreDevelopers India is included in Plan 2 and above. React Day Berlin is included in Plan 3 and above.",
+      "Partner brand on stage — talks and workshops where developers expect runnable code (MCP, agents, and product integration).",
   },
   {
     id: "Content",
@@ -147,38 +140,21 @@ export const serviceCategories: { id: ServiceCategory; blurb: string }[] = [
   {
     id: "Partnership & community",
     blurb:
-      "Front-end World, hackathons, on-site brand and collaborations. Hackathon prize pools are provided by Bright Data and are not included in the fee.",
+      "Frontend World, hackathons, on-site brand and collaborations. Hackathon prize pools are provided by the client and are not included in the fee.",
   },
   {
     id: "Case study",
-    blurb: "A named integration project, scoped separately from the retainer.",
+    blurb:
+      "A named integration project, scoped separately from the retainer. Example: Pakli.bg — a live outages map for power and utilities in Bulgaria.",
   },
 ];
 
 export const services: Service[] = [
   {
-    id: "wad-india",
-    name: "WeAreDevelopers Conference India – talk",
-    description:
-      "25–26 Nov 2026, Bengaluru · 3,000+ developers · talk + Bright Data T-shirt + promotion before, during and after.",
-    unit: "per event",
-    price: 5000,
-    category: "Conferences",
-  },
-  {
-    id: "react-day-berlin",
-    name: "React Day Berlin 2026 – talk",
-    description:
-      "4–7 Dec 2026, Berlin & Online (in-person + remote audience) · talk + Bright Data T-shirt + promotion before, during and after.",
-    unit: "per event",
-    price: 3500,
-    category: "Conferences",
-  },
-  {
     id: "conference-pack-5",
     name: "Conference pack – 5 events",
     description:
-      "5 appearances — talk + Bright Data T-shirt + promotion before, during and after at each event.",
+      "5 appearances — talk + Partner-branded T-shirt + promotion before, during and after at each event.",
     unit: "per pack",
     price: 10000,
     category: "Conferences",
@@ -187,7 +163,7 @@ export const services: Service[] = [
     id: "conference-pack-10",
     name: "Conference pack – 10 events",
     description:
-      "10 appearances — talk + Bright Data T-shirt + promotion before, during and after at each event.",
+      "10 appearances — talk + Partner-branded T-shirt + promotion before, during and after at each event.",
     unit: "per pack",
     price: 15000,
     category: "Conferences",
@@ -209,10 +185,37 @@ export const services: Service[] = [
     category: "Content",
   },
   {
+    id: "mcp-discoverability",
+    name: "MCP & plugin integrations + discoverability",
+    description:
+      "Plugin/MCP paths for Claude, Grok, and ChatGPT — samples, docs, and a discoverability plan.",
+    unit: "per programme",
+    price: 3500,
+    category: "Content",
+  },
+  {
+    id: "rocketride-pipes",
+    name: "RocketRide 4.0 named-pipes demos",
+    description:
+      "Named-pipe demo suite and walkthrough content aligned to the RocketRide 4.0 launch narrative.",
+    unit: "per suite",
+    price: 3000,
+    category: "Content",
+  },
+  {
+    id: "agent-swarms-live",
+    name: "Q1 Agent Swarms live builds",
+    description:
+      "Live-coded multi-agent builds with audience Q&A (stream or customer dev call).",
+    unit: "per live build",
+    price: 4000,
+    category: "Live sessions & events",
+  },
+  {
     id: "recipe",
     name: "Recipe",
     description:
-      "Practical guide: a real problem and how to solve it with Bright Data.",
+      "Practical guide: a real problem and how to solve it with your product.",
     unit: "per recipe",
     price: 2000,
     category: "Content",
@@ -286,7 +289,7 @@ export const services: Service[] = [
   {
     id: "linkedin-post",
     name: "LinkedIn promo post",
-    description: "Dedicated post promoting Bright Data.",
+    description: "Dedicated post promoting the partner product.",
     unit: "per post",
     price: 600,
     category: "Social & website",
@@ -302,7 +305,7 @@ export const services: Service[] = [
   {
     id: "banner",
     name: "Website banner",
-    description: "Bright Data banner on the official website.",
+    description: "Partner banner on the official website.",
     unit: "per month",
     price: 1500,
     category: "Social & website",
@@ -326,7 +329,7 @@ export const services: Service[] = [
   {
     id: "talk-europe",
     name: "Conference talk – Europe",
-    description: "Talk + Bright Data T-shirt + promotion (fee only).",
+    description: "Talk + Partner-branded T-shirt + promotion (fee only).",
     unit: "per event",
     price: 3500,
     category: "Live sessions & events",
@@ -334,7 +337,7 @@ export const services: Service[] = [
   {
     id: "talk-outside",
     name: "Conference talk – outside Europe",
-    description: "Talk + Bright Data T-shirt + promotion (fee only).",
+    description: "Talk + Partner-branded T-shirt + promotion (fee only).",
     unit: "per event",
     price: 5000,
     category: "Live sessions & events",
@@ -342,7 +345,7 @@ export const services: Service[] = [
   {
     id: "meetup",
     name: "Developer meetup",
-    description: "Bulgarian / EU meetup with Bright Data talk and branding.",
+    description: "Bulgarian / EU meetup with your product talk and branding.",
     unit: "per meetup",
     price: 2000,
     category: "Live sessions & events",
@@ -381,9 +384,9 @@ export const services: Service[] = [
   },
   {
     id: "frontend-world",
-    name: "Front-end World publication",
+    name: "Frontend World publication",
     description:
-      "Publication of an article in Front-end World (Kristiyan's community / publication).",
+      "Publication of an article in Frontend World (Kristiyan's community / publication).",
     unit: "per article",
     price: 500,
     category: "Partnership & community",
@@ -392,16 +395,26 @@ export const services: Service[] = [
     id: "hackathon",
     name: "Hackathon",
     description:
-      "Challenge design, promotion, mentoring and judging. Prize pool provided by Bright Data.",
+      "Challenge design, promotion, mentoring and judging. Prize pool provided by the client.",
     unit: "per hackathon",
     price: 5000,
     category: "Partnership & community",
   },
   {
+    id: "category-exclusivity",
+    name: "Category exclusivity",
+    description:
+      "No paid promotional work for direct competitors in the client’s category (names listed in the services agreement), for the active contract term only. Included in Plans 2–4; not available à la carte.",
+    unit: "per month",
+    price: 5000,
+    category: "Partnership & community",
+    calculator: false,
+  },
+  {
     id: "brand-activation",
     name: "Conference brand activation",
     description:
-      "Bright Data T-shirt, mentions, on-site networking and social posts at an event where Kristiyan speaks.",
+      "Partner-branded T-shirt, mentions, on-site networking and social posts at an event where Kristiyan speaks.",
     unit: "per event",
     price: 2500,
     category: "Partnership & community",
@@ -418,7 +431,7 @@ export const services: Service[] = [
   {
     id: "article-ad",
     name: "Article ad placement",
-    description: "Bright Data ad / link on all of Kristiyan's articles.",
+    description: "Partner ad / link on all of Kristiyan's articles.",
     unit: "per month",
     price: 2000,
     category: "Partnership & community",
@@ -427,7 +440,7 @@ export const services: Service[] = [
     id: "pakli",
     name: "Pakli.bg case study",
     description:
-      "Integration of 3 Bright Data scrapers into Pakli.bg + case study.",
+      "Pakli.bg is a live outages map for power and utilities across Bulgaria (similar in spirit to regional outage trackers in the US). Integrate your APIs into the product and publish a developer case study.",
     unit: "per project",
     price: 10000,
     category: "Case study",
@@ -461,19 +474,20 @@ export const plans: Plan[] = [
     id: "core",
     number: 1,
     name: "Core",
-    kicker: "Agreed scope",
+    kicker: "Foundation",
     monthly: 5000,
     recommended: false,
     summary:
-      "The signed agreement: four articles, three GitHub demos, two live sessions, one private feedback report, and promotion on X.com and Medium.",
+      "Foundation: four articles, three GitHub demos, two live sessions, one private feedback report, and promotion on X.com and Medium.",
     includes: "The baseline. Everything above this is added on top.",
     adds: [
-      "4 sponsored articles / tutorials on Medium (proposed)",
+      "4 sponsored articles / tutorials on Medium",
       "3 supporting GitHub demos",
       "2 live online sessions",
       "1 product feedback report, sent privately",
       "Promotion of the materials on X.com and Medium",
       "Up to 2 revision rounds per deliverable",
+      "Non-exclusive — not bound by a no-competitors clause; Kristiyan may accept other paid DevRel for competing brands in the category",
     ],
   },
   {
@@ -481,10 +495,10 @@ export const plans: Plan[] = [
     number: 2,
     name: "Growth",
     kicker: "Recommended",
-    monthly: 11999,
+    monthly: 10000,
     recommended: true,
     summary:
-      "Core, plus 8 articles, 5 demos, LinkedIn, Front-end World, video, recipes, a month on the homepage, and Bengaluru.",
+      "Core, plus distribution, RocketRide roadmap deliverables, and two hands-on workshops (MCP 4.0 · Agent Swarms).",
     includes: "Everything in Core, plus:",
     adds: [
       "8 sponsored articles / tutorials (4 more than Core)",
@@ -492,11 +506,15 @@ export const plans: Plan[] = [
       "3 live online sessions",
       "3 product feedback reports",
       "8 LinkedIn posts",
-      "8 Front-end World publications",
+      "8 Frontend World publications",
       "3 YouTube videos",
-      "3 Recipes — how to use Bright Data well",
+      "3 Recipes — product adoption patterns",
       "1 month banner on kristiyanvelkov.com",
-      "WeAreDevelopers India brand activation, 25–26 Nov 2026",
+      "MCP & plugin discoverability (Claude, Grok, ChatGPT)",
+      "RocketRide 4.0 named-pipes demo suite",
+      "Q1 Agent Swarms — 1 live build",
+      "2 hands-on workshops (MCP 4.0 · Agent Swarms)",
+      "Category exclusivity — no paid promotions for direct competitor brands (listed in agreement), for the contract term only (€5,000/month list value)",
     ],
   },
   {
@@ -504,21 +522,21 @@ export const plans: Plan[] = [
     number: 3,
     name: "Pro",
     kicker: "Stage & workshops",
-    monthly: 15999,
+    monthly: 15000,
     recommended: false,
     summary:
-      "Growth, plus more sessions, reports, video and recipes, one hands-on workshop, three conference talks and two hackathons. The banner runs for three months.",
+      "Growth, plus deeper MCP/swarms programmes, a third workshop, conference talks, and hackathons. Banner for three months.",
     includes: "Everything in Growth, plus:",
     adds: [
-      "5 live online sessions",
+      "5 live online sessions (incl. extra Agent Swarms live builds)",
       "5 product feedback reports",
       "5 YouTube videos",
       "4 Recipes",
       "3 months banner on kristiyanvelkov.com",
-      "WeAreDevelopers India brand activation",
-      "1 hands-on workshop",
-      "3 conference talks (React Day Berlin 2026 + 2 in 2027, TBD)",
-      "2 hackathons — prize pools provided by Bright Data",
+      "Expanded MCP/plugin programme + second RocketRide 4.0 demo suite",
+      "3 hands-on workshops total (cumulative)",
+      "3 conference talks (stages TBD in term)",
+      "2 hackathons — prize pools provided by the client",
     ],
   },
   {
@@ -526,10 +544,10 @@ export const plans: Plan[] = [
     number: 4,
     name: "Elite",
     kicker: "Strategic partner",
-    monthly: 22999,
+    monthly: 22000,
     recommended: false,
     summary:
-      "Pro, stepped up: 16 articles, more video and live work, five conference talks, five hackathons, the banner for the whole term, and Bright Data on every other stage.",
+      "Pro, stepped up: maximum content, four workshops, five talks, five hackathons, banner for the full term, and brand on every other stage.",
     includes: "Everything in Pro, plus:",
     adds: [
       "16 sponsored articles / tutorials",
@@ -537,16 +555,16 @@ export const plans: Plan[] = [
       "7 live online sessions",
       "7 product feedback reports",
       "16 LinkedIn posts",
-      "16 Front-end World publications",
+      "16 Frontend World publications",
       "10 YouTube videos",
       "6 Recipes",
-      "5 months banner on kristiyanvelkov.com",
-      "WeAreDevelopers India brand activation",
-      "3 hands-on workshops",
+      "12 months banner on kristiyanvelkov.com (full term)",
+      "Full MCP/plugin + RocketRide 4.0 + Agent Swarms programme (max quantities)",
+      "4 hands-on workshops total (cumulative)",
       "5 conference talks",
-      "5 hackathons — prize pools provided by Bright Data",
-      "Bright Data link on every article for 6 months",
-      "Brand promotion at all other events where he speaks (est. 5)",
+      "5 hackathons — prize pools provided by the client",
+      "Partner link on every article for the full 12-month term",
+      "Brand promotion at all other events where Kristiyan speaks (est. 5)",
       "3 collaboration campaigns with other DevRels",
     ],
   },
@@ -561,39 +579,34 @@ export type PlanLine = {
   quantities: Record<PlanId, number>;
 };
 
-/** Absolute quantities over the 5-month term. Each plan includes the previous one. */
+/** Absolute quantities over the term. Each plan includes the previous one. */
 export const planLines: PlanLine[] = [
   {
     id: "articles",
     serviceId: "article",
     label: "Sponsored articles / tutorials",
-    where: "Medium (proposed) + promotion on X.com and Medium",
-    basis: "Agreement + proposed",
+    where: "Medium + X.com",
     quantities: { core: 4, growth: 8, pro: 12, elite: 16 },
   },
   {
     id: "demos",
     serviceId: "github-demo",
     label: "Supporting GitHub demos",
-    where: "GitHub — Kristiyan Velkov public repositories (proposed)",
-    basis: "Agreement + proposed",
+    where: "Public GitHub repos",
     quantities: { core: 3, growth: 5, pro: 5, elite: 8 },
   },
   {
     id: "sessions",
     serviceId: "webinar",
     label: "Live online sessions",
-    where:
-      "Online — platform TBD, e.g. YouTube Live / LinkedIn Live (proposed)",
-    basis: "Agreement + proposed",
+    where: "YouTube Live / LinkedIn Live",
     quantities: { core: 2, growth: 3, pro: 5, elite: 7 },
   },
   {
     id: "reports",
     serviceId: "feedback-report",
-    label: "Product feedback report",
-    where: "Not published — sent privately to Bright Data by email (proposed)",
-    basis: "Proposed",
+    label: "Product feedback reports",
+    where: "Private email report",
     quantities: { core: 1, growth: 3, pro: 5, elite: 7 },
   },
   {
@@ -606,7 +619,7 @@ export const planLines: PlanLine[] = [
   {
     id: "few",
     serviceId: "frontend-world",
-    label: "Front-end World publications",
+    label: "Frontend World publications",
     quantities: { core: 0, growth: 8, pro: 12, elite: 16 },
   },
   {
@@ -618,50 +631,63 @@ export const planLines: PlanLine[] = [
   {
     id: "recipes",
     serviceId: "recipe",
-    label: "Recipes – how to use Bright Data in the best way",
+    label: "Recipes – product adoption patterns",
     quantities: { core: 0, growth: 3, pro: 4, elite: 6 },
   },
   {
     id: "banner",
     serviceId: "banner",
-    label: "Bright Data banner on Kristiyan's official website",
-    quantities: { core: 0, growth: 1, pro: 3, elite: 5 },
+    label: "Partner banner on Kristiyan's official website",
+    quantities: { core: 0, growth: 1, pro: 3, elite: 12 },
   },
   {
-    id: "india",
-    serviceId: "wad-india",
+    id: "mcp",
+    serviceId: "mcp-discoverability",
     label:
-      "WeAreDevelopers India – brand activation (talk, T-shirt, attendees & brands)",
-    quantities: { core: 0, growth: 1, pro: 1, elite: 1 },
+      "MCP & plugin integrations + discoverability (Claude, Grok, ChatGPT)",
+    quantities: { core: 0, growth: 1, pro: 2, elite: 3 },
+  },
+  {
+    id: "rocketride-40",
+    serviceId: "rocketride-pipes",
+    label: "RocketRide 4.0 named-pipes demo suites",
+    quantities: { core: 0, growth: 1, pro: 1, elite: 2 },
+  },
+  {
+    id: "agent-swarms",
+    serviceId: "agent-swarms-live",
+    label: "Q1 Agent Swarms live builds",
+    quantities: { core: 0, growth: 1, pro: 2, elite: 3 },
   },
   {
     id: "workshops",
     serviceId: "workshop",
-    label: "Hands-on workshops",
-    quantities: { core: 0, growth: 0, pro: 1, elite: 3 },
+    label: "Hands-on workshops (MCP 4.0 · Agent Swarms)",
+    quantities: { core: 0, growth: 2, pro: 3, elite: 4 },
   },
   {
     id: "talks",
     serviceId: "talk-europe",
-    label: "Conference talks (e.g. React Day Berlin 2026 + 2 TBD)",
+    label: "Conference talks (stages TBD in term)",
     quantities: { core: 0, growth: 0, pro: 3, elite: 5 },
   },
   {
     id: "hackathons",
     serviceId: "hackathon",
-    label: "Hackathons (prize pool provided by Bright Data)",
+    label: "Hackathons (prize pool provided by the client)",
     quantities: { core: 0, growth: 0, pro: 2, elite: 5 },
   },
   {
     id: "article-ad",
     serviceId: "article-ad",
-    label: "Bright Data ad / link on every article (6 months)",
-    quantities: { core: 0, growth: 0, pro: 0, elite: 6 },
+    label: "Partner ad / link on every article (12 months)",
+    quantities: { core: 0, growth: 0, pro: 0, elite: 12 },
   },
   {
     id: "brand",
     serviceId: "brand-activation",
-    label: "Brand promotion at all other events where he speaks (est. 5)",
+    label:
+      "Brand promotion at all other events where Kristiyan speaks (est. 5)",
     quantities: { core: 0, growth: 0, pro: 0, elite: 5 },
   },
   {
@@ -670,6 +696,18 @@ export const planLines: PlanLine[] = [
     label: "Collaboration campaigns with other DevRels",
     quantities: { core: 0, growth: 0, pro: 0, elite: 3 },
   },
+  {
+    id: "exclusivity",
+    serviceId: "category-exclusivity",
+    label: "Category exclusivity (no paid competitor promotions)",
+    where: "Direct competitors named in the services agreement",
+    quantities: {
+      core: 0,
+      growth: TERM_MONTHS,
+      pro: TERM_MONTHS,
+      elite: TERM_MONTHS,
+    },
+  },
 ];
 
 export const includedInEveryPlan = [
@@ -677,15 +715,25 @@ export const includedInEveryPlan = [
     label: "Promotion of the materials",
     value: "Included",
     where: "X.com and Medium",
-    basis: "Agreement",
   },
   {
     label: "Revision rounds",
     value: "Up to 2",
     where: "Per deliverable",
-    basis: "Agreement",
   },
 ] as const;
+
+export const planCommercialLede = `All prices are per month for a ${TERM_MONTHS}-month term. Each plan includes the previous one.`;
+
+export const planCommercialTerms = [
+  "B2B invoicing via BulgariTech EOOD",
+  "Monthly in advance",
+  "Work starts upon mutual signature",
+  "Plan 1 (€5,000/month) is non-exclusive — no no-competitors clause",
+  `Plans 2–4 include category exclusivity (no paid competitor brand deals)`,
+] as const;
+
+export const planCommercialTermsLine = planCommercialTerms.join(" · ");
 
 export type PlanQuote = {
   id: PlanId;
@@ -734,9 +782,8 @@ export function previousPlanId(id: PlanId): PlanId | null {
   return index > 0 ? planOrder[index - 1]! : null;
 }
 
-/** Plan 1 is pilot continuation — shown for comparison, not offered as a new pick here. */
-export function planCtaEnabled(id: PlanId): boolean {
-  return id !== "core";
+export function planCtaEnabled(_id: PlanId): boolean {
+  return true;
 }
 
 export function isNewPlanFeature(line: PlanLine, planId: PlanId): boolean {
@@ -750,7 +797,7 @@ export function isNewPlanFeature(line: PlanLine, planId: PlanId): boolean {
 /** Cell text for the scope comparison. Zero means the plan does not include the line. */
 export function compareQuantityLabel(lineId: string, quantity: number): string {
   if (quantity === 0) return "Not included";
-  if (lineId === "india") return "Yes";
+  if (lineId === "exclusivity") return "Included";
   if (lineId === "banner" || lineId === "article-ad") return `${quantity} mo`;
   return String(quantity);
 }
@@ -764,7 +811,6 @@ function csvCell(value: string) {
 export function scopeComparisonCsv(): string {
   const headers = [
     `Included over ${TERM_MONTHS} months`,
-    "Basis",
     "Where",
     ...planOrder.map((id) => {
       const plan = plans.find((item) => item.id === id);
@@ -775,7 +821,7 @@ export function scopeComparisonCsv(): string {
   ];
 
   const rows: string[][] = [
-    ["BulgariTech × Bright Data — scope comparison"],
+    ["BulgariTech — DevRel scope comparison"],
     ["For", identity.counterparty],
     ["From", `${identity.company} (${identity.person})`],
     ["Term", identity.termLong],
@@ -788,40 +834,62 @@ export function scopeComparisonCsv(): string {
   for (const line of planLines) {
     rows.push([
       line.label,
-      line.basis ?? "",
       line.where ?? serviceById(line.serviceId).unit,
-      ...planOrder.map((id) => compareQuantityLabel(line.id, line.quantities[id])),
+      ...planOrder.map((id) =>
+        compareQuantityLabel(line.id, line.quantities[id]),
+      ),
     ]);
   }
 
   for (const row of includedInEveryPlan) {
-    rows.push([row.label, row.basis, row.where, ...planOrder.map(() => row.value)]);
+    rows.push([row.label, row.where, ...planOrder.map(() => row.value)]);
   }
 
   rows.push([
     "Price per month",
     "",
-    "",
     ...planOrder.map((id) => formatEur(quotes[id].monthly)),
   ]);
   rows.push([]);
   rows.push([
-    "Hackathon prize pools are provided by Bright Data and are not in the fee. Conference fees are fee-only.",
+    "Hackathon prize pools are provided by the client and are not in the fee. Conference fees are fee-only.",
   ]);
 
   return `\uFEFF${rows.map((row) => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
 }
 
-export const scopeComparisonFilename = "BulgariTech-BrightData-scope-Nov2026-Mar2027.csv";
+export const scopeComparisonFilename =
+  "BulgariTech-DevRel-scope-Jan2027-Jun2027.csv";
+
+/** Plan card label — singular phrasing when quantity is 1. */
+export function planLineDisplayLabel(line: PlanLine, quantity: number): string {
+  if (quantity === 1) {
+    switch (line.id) {
+      case "reports":
+        return "Product feedback report";
+      case "rocketride-40":
+        return "RocketRide 4.0 named-pipes demo suite";
+      case "agent-swarms":
+        return "Q1 Agent Swarms live build";
+      case "mcp":
+        return "MCP & plugin programme (Claude, Grok, ChatGPT)";
+      case "exclusivity":
+        return "Category exclusivity (competitor brands)";
+      default:
+        break;
+    }
+  }
+  return line.label;
+}
 
 export function planFeatureLabel(line: PlanLine, planId: PlanId): string {
   const quantity = line.quantities[planId];
   if (quantity === 0) return line.label;
-  const unit = serviceById(line.serviceId).unit;
   if (line.id === "banner") {
     return `${quantity} month${quantity === 1 ? "" : "s"} · ${line.label}`;
   }
-  return `${quantity} × ${line.label.replace(/^Sponsored /, "")}`;
+  const label = planLineDisplayLabel(line, quantity);
+  return `${quantity} × ${label.replace(/^Sponsored /, "")}`;
 }
 
 export const agreement = {
@@ -857,8 +925,7 @@ export const agreement = {
     },
     {
       name: "Product feedback report",
-      where:
-        "Not published — sent privately to Bright Data by email (proposed)",
+      where: "Not published — sent privately to the client by email (proposed)",
       quantity: "1",
       basis: "Proposed",
     },
@@ -1027,16 +1094,35 @@ export type GlobeCityCluster = {
 };
 
 /** One pin per city — conference names live on the card, not as 3D text. */
+/** Slight pin shifts so close European cities (e.g. Amsterdam / Berlin) stay tappable on the globe. */
+const globePinOffset: Partial<Record<CityId, { dLat: number; dLng: number }>> =
+  {
+    berlin: { dLat: 0.42, dLng: 0.28 },
+    amsterdam: { dLat: -0.12, dLng: -0.35 },
+    gdansk: { dLat: 0.18, dLng: 0.22 },
+  };
+
 export function globeCityClusters(): GlobeCityCluster[] {
-  return inPersonSpeakingByLocation().map(({ city, events }) => ({
-    cityId: city.id,
-    lat: city.lat,
-    lng: city.lon,
-    name: city.name,
-    country: city.country,
-    conferences: events.map((event) => shortConferenceLabel(event.name)),
-    count: events.length,
-  }));
+  return inPersonSpeakingByLocation().map(({ city, events }) => {
+    const offset = globePinOffset[city.id];
+    return {
+      cityId: city.id,
+      lat: city.lat + (offset?.dLat ?? 0),
+      lng: city.lon + (offset?.dLng ?? 0),
+      name: city.name,
+      country: city.country,
+      conferences: events.map((event) => shortConferenceLabel(event.name)),
+      count: events.length,
+    };
+  });
+}
+
+export function speakingStageTotals() {
+  const cityCount = globeCityClusters().length;
+  const countryCount = speakingByCountry().length;
+  const conferenceCount = speakingEvents.length;
+  const onlineCount = onlineSpeakingEvents().length;
+  return { cityCount, countryCount, conferenceCount, onlineCount };
 }
 
 export type SpeakingEvent = {
@@ -1052,6 +1138,8 @@ export type SpeakingEvent = {
   sourceHref?: string;
   /** Conference homepage (falls back to sourceHref when omitted). */
   websiteHref?: string;
+  /** Stage length when published by the organiser (e.g. GitNation). */
+  durationMin?: number;
   status: "past" | "upcoming";
   cityId?: CityId;
   onlineOnly?: boolean;
@@ -1089,6 +1177,15 @@ const num = (value: number): AudienceCell => ({
 const unpublished: AudienceCell = { display: "not published", counted: null };
 const onlineOnly: AudienceCell = { display: "– (online only)", counted: null };
 
+/** Published sessions on https://gitnation.com/person/kristiyan_velkov */
+export const gitnationSpeakerProfileHref =
+  "https://gitnation.com/person/kristiyan_velkov" as const;
+
+const gitnationProfileSource = {
+  source: "GitNation speaker profile",
+  sourceHref: gitnationSpeakerProfileHref,
+} as const;
+
 export const speakingEvents: SpeakingEvent[] = [
   {
     id: "ai-coding-2025",
@@ -1097,10 +1194,11 @@ export const speakingEvents: SpeakingEvent[] = [
     when: "23–24 Oct 2025",
     place: "Online",
     session:
-      "Talk: Docker MCP – Packaging & Deploying AI Tools with Model Context Protocol",
+      "Talk: Docker MCP: Packaging & Deploying AI Tools with Model Context Protocol",
+    durationMin: 33,
     inPerson: onlineOnly,
     online: num(5000),
-    source: "GitNation badge (via LinkedIn)",
+    ...gitnationProfileSource,
     websiteHref: "https://gitnation.com",
     status: "past",
     onlineOnly: true,
@@ -1128,7 +1226,7 @@ export const speakingEvents: SpeakingEvent[] = [
     year: 2025,
     when: "28 Nov & 1 Dec 2025",
     place: "London & Online",
-    session: "Workshop: DevOps for React Developers – From Code to Production",
+    session: "Workshop: DevOps for React Developers: From Code to Production",
     inPerson: num(800),
     online: num(5000),
     source: "reactadvanced.com/2025",
@@ -1143,11 +1241,12 @@ export const speakingEvents: SpeakingEvent[] = [
     year: 2026,
     when: "26–27 Feb 2026",
     place: "Online",
-    session: "Talk: Security Pitfalls in AI-Generated Code",
+    session:
+      "Talk: Security Pitfalls in AI-Generated Code: What Happens When Developers Skip Review",
+    durationMin: 25,
     inPerson: onlineOnly,
     online: unpublished,
-    source: "gitnation.com",
-    sourceHref: "https://gitnation.com",
+    ...gitnationProfileSource,
     websiteHref: "https://aicodingsummit.com",
     status: "past",
     onlineOnly: true,
@@ -1160,11 +1259,12 @@ export const speakingEvents: SpeakingEvent[] = [
     when: "26–27 Mar 2026",
     place: "Online",
     session:
-      "Workshop: DevOps for JavaScript Developers – From Code to Production",
+      "Workshop: DevOps for JavaScript Developers: From Code to Production",
+    durationMin: 88,
     inPerson: onlineOnly,
     online: num(5000),
-    source: "nodecongress.com",
-    sourceHref: "https://nodecongress.com",
+    ...gitnationProfileSource,
+    websiteHref: "https://nodecongress.com",
     status: "past",
     onlineOnly: true,
   },
@@ -1189,7 +1289,8 @@ export const speakingEvents: SpeakingEvent[] = [
     year: 2026,
     when: "20–21 May 2026",
     place: "Gdańsk · in person",
-    session: "Talk: Security Pitfalls in AI-Generated Code (21 May)",
+    session:
+      "Talk: Security Pitfalls in AI-Generated Code: What Happens When Developers Skip Review",
     inPerson: num(6000),
     online: unpublished,
     source: "infoshare.pl",
@@ -1204,11 +1305,10 @@ export const speakingEvents: SpeakingEvent[] = [
     when: "11 & 15 Jun 2026",
     place: "Amsterdam & Online",
     session:
-      "Workshop: DevOps for Front-end Developers – From Local Code to Production",
+      "Workshop: DevOps for Front-end Developers: From Local Code to Production by Docker Captain",
     inPerson: num(1500),
     online: num(10000),
-    source: "gitnation.com/sponsors",
-    sourceHref: "https://gitnation.com/sponsors",
+    ...gitnationProfileSource,
     websiteHref: "https://jsnation.com",
     status: "past",
     cityId: "amsterdam",
@@ -1216,16 +1316,16 @@ export const speakingEvents: SpeakingEvent[] = [
   },
   {
     id: "techlead-2026",
-    name: "TechLead Conf Amsterdam 2026",
+    name: "TechLead Conf Amsterdam 2026: Adopting AI in Orgs Edition",
     year: 2026,
     when: "11 Jun 2026",
     place: "Amsterdam",
     session:
       "Talk: Training Engineers for AI Without Turning Them into Prompt Monkeys",
+    durationMin: 28,
     inPerson: { display: "1,500 ⁴", counted: null },
     online: { display: "– ⁴", counted: null },
-    source: "gitnation.com/sponsors",
-    sourceHref: "https://gitnation.com/sponsors",
+    ...gitnationProfileSource,
     websiteHref: "https://techleadconf.com",
     status: "past",
     cityId: "amsterdam",
@@ -1238,7 +1338,7 @@ export const speakingEvents: SpeakingEvent[] = [
     when: "11 & 15 Jun 2026",
     place: "Amsterdam & Online",
     session:
-      "Workshop: DevOps for Front-end Developers – From Local Code to Production",
+      "Workshop: DevOps for Front-end Developers: From Local Code to Production by Docker Captain",
     inPerson: { display: "1,500 ⁴", counted: null },
     online: { display: "10,000 ⁴", counted: null },
     source: "webengineeringsummit.com",
@@ -1254,11 +1354,11 @@ export const speakingEvents: SpeakingEvent[] = [
     when: "12 & 16 Jun 2026",
     place: "Amsterdam & Online",
     session:
-      "Workshop: DevOps for Front-end Developers – From Local Code to Production",
+      "Workshop: DevOps for Front-end Developers: From Local Code to Production by Docker Captain",
     inPerson: num(1500),
     online: num(10000),
-    source: "reactsummit.com",
-    sourceHref: "https://reactsummit.com",
+    ...gitnationProfileSource,
+    websiteHref: "https://reactsummit.com",
     status: "past",
     cityId: "amsterdam",
   },
@@ -1312,12 +1412,11 @@ export const speakingEvents: SpeakingEvent[] = [
     year: 2026,
     when: "23 & 26 Oct 2026",
     place: "London & Online",
-    session:
-      "Workshop (remote): DevOps for React Developers – From Code to Production",
+    session: "Workshop: DevOps for React Developers: From Code to Production",
+    durationMin: 122,
     inPerson: num(800),
     online: num(5000),
-    source: "reactadvanced.com",
-    sourceHref: "https://reactadvanced.com",
+    ...gitnationProfileSource,
     websiteHref: "https://reactadvanced.com",
     status: "past",
     cityId: "london",
@@ -1328,12 +1427,14 @@ export const speakingEvents: SpeakingEvent[] = [
     year: 2026,
     when: "16 & 19 Nov 2026",
     place: "New York & Online",
-    session: "Talk: Security Pitfalls in AI-Generated Code",
+    session:
+      "Talk: Security Pitfalls in AI-Generated Code: What Happens When Developers Skip Review",
+    durationMin: 21,
     inPerson: num(700),
     online: unpublished,
-    source: "jsnation.us",
-    sourceHref: "https://jsnation.us",
-    status: "upcoming",
+    ...gitnationProfileSource,
+    websiteHref: "https://jsnation.us",
+    status: "past",
     cityId: "newyork",
   },
   {
@@ -1343,58 +1444,14 @@ export const speakingEvents: SpeakingEvent[] = [
     when: "17 & 20 Nov 2026",
     place: "New York & Online",
     session:
-      "Talk: React Won't Save You – Front-End Security Mistakes We Keep Shipping",
+      "Talk: React Won't Save You: Front-End Security Mistakes We Keep Shipping",
+    durationMin: 25,
     inPerson: num(800),
     online: num(10000),
-    source: "reactsummit.us",
-    sourceHref: "https://reactsummit.us",
-    status: "upcoming",
+    ...gitnationProfileSource,
+    websiteHref: "https://reactsummit.us",
+    status: "past",
     cityId: "newyork",
-  },
-  {
-    id: "wad-india-2026",
-    name: "WeAreDevelopers Conference India 2026",
-    year: 2026,
-    when: "25–26 Nov 2026",
-    place: "Bengaluru · in person",
-    session: "Speaker",
-    inPerson: num(3000),
-    online: unpublished,
-    source: "wearedevelopers.com",
-    sourceHref: "https://wearedevelopers.com",
-    status: "upcoming",
-    cityId: "bengaluru",
-  },
-  {
-    id: "react-day-berlin-2026",
-    name: "React Day Berlin 2026",
-    year: 2026,
-    when: "4 & 8 Dec 2026",
-    place: "Berlin & Online",
-    session:
-      "Talk: Beyond the Prompt – Production-Ready AI Features in Full-Stack React",
-    inPerson: num(800),
-    online: num(5000),
-    source: "reactday.berlin",
-    sourceHref: "https://reactday.berlin",
-    status: "upcoming",
-    cityId: "berlin",
-  },
-  {
-    id: "ai-coding-berlin-2026",
-    name: "AI Coding Summit Berlin 2026 (GitNation)",
-    year: 2026,
-    when: "4 & 7 Dec 2026",
-    place: "Berlin & Online",
-    session:
-      "Workshop: Building Production-Ready React Applications with Cursor AI",
-    inPerson: num(500),
-    online: num(5000),
-    source: "aicodingsummit.com/berlin",
-    sourceHref: "https://aicodingsummit.com/berlin",
-    websiteHref: "https://aicodingsummit.com/berlin",
-    status: "upcoming",
-    cityId: "berlin",
   },
   {
     id: "react-summit-asia-2027",
@@ -1425,7 +1482,7 @@ export const speakingEvents: SpeakingEvent[] = [
     sourceHref: "https://ai.lt",
     status: "upcoming",
     cityId: "vilnius",
-    note: "Slot reserved. The figure shown is the 2026 attendee-reported total. It is excluded from the totals. Outside the Nov 2026 – Mar 2027 term.",
+    note: "Slot reserved. The figure shown is the 2026 attendee-reported total. It is excluded from the totals.",
   },
 ];
 
@@ -1486,29 +1543,19 @@ export type PublishItem = {
   status: string;
 };
 
-export const pilotDelivery: PublishItem = {
-  date: "2026-10-30",
-  deliverable: "Pilot article #1 + GitHub demo #1",
-  topic: "(delivered in October – before this 5-month term)",
-  channels: "Medium · GitHub",
-  promotion: "X.com + Medium",
-  tier: "pilot",
-  status: "Delivered (assumed – confirm)",
-};
-
 export const publishingItems: PublishItem[] = [
   {
-    date: "2026-11-10",
+    date: "2027-01-10",
     deliverable: "Article / tutorial 1 of 4 (Core)",
     topic:
-      "Scraping JavaScript-heavy sites with Bright Data Scraping Browser + Playwright",
-    channels: "Medium + Front-end World + LinkedIn",
+      "Scraping JavaScript-heavy sites with RocketRide Scraping Browser + Playwright",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "core",
-    status: "Planned · draft to Bright Data by Thu 5 Nov",
+    status: "Planned · draft to client by Thu 5 Nov",
   },
   {
-    date: "2026-11-10",
+    date: "2027-01-10",
     deliverable: "GitHub demo 1 of 3 (Core)",
     topic: "scraping-browser-playwright-starter (TypeScript)",
     channels: "GitHub",
@@ -1517,7 +1564,7 @@ export const publishingItems: PublishItem[] = [
     status: "Planned · shared with the article draft",
   },
   {
-    date: "2026-11-16",
+    date: "2027-01-16",
     deliverable: "Live session 1 of 2 – announcement",
     topic: "Announcement post",
     channels: "X.com, Medium",
@@ -1526,147 +1573,47 @@ export const publishingItems: PublishItem[] = [
     status: "Planned",
   },
   {
-    date: "2026-11-17",
-    deliverable: "WeAreDevelopers India – pre-event post 1",
-    topic:
-      "Speaking at WeAreDevelopers India – what I'll show with Bright Data",
-    channels: "X.com, LinkedIn",
-    promotion: "X.com + LinkedIn",
-    tier: "growth",
-    status: "Proposed – Plan 2 (otherwise €5,000 add-on)",
-  },
-  {
-    date: "2026-11-18",
+    date: "2027-01-18",
     deliverable: "Article / tutorial 2 of 12 (Plan 2 extra)",
     topic: "Web Scraper API: structured data from popular sites in minutes",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Fri 13 Nov",
+    status: "Proposed – Plan 2 · draft to client by Fri 13 Nov",
   },
   {
-    date: "2026-11-19",
+    date: "2027-01-19",
     deliverable: "Live online session 1 of 2",
     topic:
-      "Give your AI agent the web: Bright Data MCP Server + LLM, live demo + Q&A",
+      "Give your AI agent the web: MCP server for your APIs + LLM, live demo + Q&A",
     channels: "Online – YouTube Live / LinkedIn Live (TBD)",
     promotion: "X.com + Medium",
     tier: "core",
-    status: "Planned · agenda to Bright Data by Mon 16 Nov",
+    status: "Planned · agenda to client by Mon 16 Nov",
   },
   {
-    date: "2026-11-23",
-    deliverable: "WeAreDevelopers India – pre-event post 2",
-    topic: "“See you in Bengaluru” – session time, Bright Data mention",
-    channels: "X.com, LinkedIn",
-    promotion: "X.com + LinkedIn",
-    tier: "growth",
-    status: "Proposed – Plan 2 (otherwise €5,000 add-on)",
-  },
-  {
-    date: "2026-11-25",
-    deliverable: "WeAreDevelopers India – brand activation, day 1",
-    topic:
-      "Talk + Bright Data T-shirt + conversations with attendees and brands; live posts",
-    channels: "On site – BIEC, Bengaluru",
-    promotion: "X.com + LinkedIn (live)",
-    tier: "growth",
-    status: "Proposed – Plan 2 (otherwise €5,000 add-on)",
-  },
-  {
-    date: "2026-11-26",
-    deliverable: "WeAreDevelopers India – brand activation, day 2",
-    topic: "On-site networking with attendees and brands; live posts",
-    channels: "On site – BIEC, Bengaluru",
-    promotion: "X.com + LinkedIn (live)",
-    tier: "growth",
-    status: "Proposed – Plan 2 (otherwise €5,000 add-on)",
-  },
-  {
-    date: "2026-11-30",
-    deliverable: "WeAreDevelopers India – post-event recap",
-    topic: "Recap: talk highlights, slides, Bright Data links",
-    channels: "X.com, LinkedIn, Medium",
-    promotion: "X.com + LinkedIn + Medium",
-    tier: "growth",
-    status: "Proposed – Plan 2 (otherwise €5,000 add-on)",
-  },
-  {
-    date: "2026-12-01",
+    date: "2027-02-01",
     deliverable: "Article / tutorial 2 of 4 (Core)",
     topic:
       "Web Unlocker in practice: reliable data from protected e-commerce sites",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "core",
     status:
-      "Planned · draft to Bright Data by Fri 20 Nov (early – conference travel)",
+      "Planned · draft to client by Fri 20 Nov (early – conference travel)",
   },
   {
-    date: "2026-12-01",
-    deliverable: "React Day Berlin – pre-event post 1",
-    topic:
-      "Speaking at React Day Berlin – production-ready AI features in React",
-    channels: "X.com, LinkedIn",
-    promotion: "X.com + LinkedIn",
-    tier: "addon",
-    status:
-      "Proposed – €3,500 add-on, or included in Plan 3+ (1 of 3 conferences)",
-  },
-  {
-    date: "2026-12-03",
-    deliverable: "React Day Berlin – pre-event post 2",
-    topic: "“See you in Berlin” – session time, Bright Data mention",
-    channels: "X.com, LinkedIn",
-    promotion: "X.com + LinkedIn",
-    tier: "addon",
-    status:
-      "Proposed – €3,500 add-on, or included in Plan 3+ (1 of 3 conferences)",
-  },
-  {
-    date: "2026-12-04",
-    deliverable: "React Day Berlin 2026 – conference",
-    topic:
-      "Talk “Beyond the Prompt…” + Bright Data T-shirt + on-site promotion (talk slot TBC)",
-    channels: "Berlin & Online",
-    promotion: "X.com + LinkedIn (live)",
-    tier: "addon",
-    status:
-      "Proposed – €3,500 add-on, or included in Plan 3+ (1 of 3 conferences)",
-  },
-  {
-    date: "2026-12-07",
-    deliverable: "React Day Berlin 2026 – final day",
-    topic: "On-site / online promotion; live posts",
-    channels: "Berlin & Online",
-    promotion: "X.com + LinkedIn (live)",
-    tier: "addon",
-    status:
-      "Proposed – €3,500 add-on, or included in Plan 3+ (1 of 3 conferences)",
-  },
-  {
-    date: "2026-12-09",
-    deliverable: "React Day Berlin – post-event recap",
-    topic: "Recap: talk highlights, slides, Bright Data links",
-    channels: "X.com, LinkedIn, Medium",
-    promotion: "X.com + LinkedIn + Medium",
-    tier: "addon",
-    status:
-      "Proposed – €3,500 add-on, or included in Plan 3+ (1 of 3 conferences)",
-  },
-  {
-    date: "2026-12-10",
+    date: "2027-02-10",
     deliverable: "Article / tutorial 3 of 4 (Core)",
-    topic:
-      "Real-time search data for apps and agents with Bright Data SERP API",
-    channels: "Medium + Front-end World + LinkedIn",
+    topic: "Real-time search data for apps and agents with RocketRide SERP API",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "core",
     status:
-      "Planned · draft to Bright Data by Thu 3 Dec (early – conference travel)",
+      "Planned · draft to client by Thu 3 Dec (early – conference travel)",
   },
   {
-    date: "2026-12-10",
+    date: "2027-02-10",
     deliverable: "GitHub demo 2 of 3 (Core)",
     topic: "serp-api-nextjs-demo",
     channels: "GitHub",
@@ -1675,7 +1622,7 @@ export const publishingItems: PublishItem[] = [
     status: "Planned · shared with the article draft",
   },
   {
-    date: "2026-12-10",
+    date: "2027-02-10",
     deliverable: "Live session 2 of 2 – announcement",
     topic: "Announcement post",
     channels: "X.com, Medium",
@@ -1684,109 +1631,109 @@ export const publishingItems: PublishItem[] = [
     status: "Planned",
   },
   {
-    date: "2026-12-15",
+    date: "2027-02-15",
     deliverable: "Live online session 2 of 2",
     topic:
       "From raw web to insights: Web Scraper API + Datasets, live demo + Q&A",
     channels: "Online – YouTube Live / LinkedIn Live (TBD)",
     promotion: "X.com + Medium",
     tier: "core",
-    status: "Planned · agenda to Bright Data by Thu 10 Dec",
+    status: "Planned · agenda to client by Thu 10 Dec",
   },
   {
-    date: "2026-12-17",
+    date: "2027-02-17",
     deliverable: "Article / tutorial 5 of 12 (Plan 2 extra)",
     topic:
-      "Choosing the right Bright Data proxy: residential vs datacenter vs ISP",
-    channels: "Medium + Front-end World + LinkedIn",
+      "Choosing the right proxy product for the job: residential vs datacenter vs ISP",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Mon 14 Dec",
+    status: "Proposed – Plan 2 · draft to client by Mon 14 Dec",
   },
   {
-    date: "2026-12-18",
+    date: "2027-02-18",
     deliverable: "Product feedback report (Core)",
     topic: "DX, docs and onboarding findings + prioritised recommendations",
-    channels: "Private – email to Bright Data",
+    channels: "Private – email to client",
     promotion: "—",
     tier: "core",
     status: "Planned · not published",
   },
   {
-    date: "2026-12-21",
+    date: "2027-02-21",
     deliverable: "Mid-term review call",
     topic: "Results so far + Jan–Mar content calendar",
-    channels: "Call with Bright Data",
+    channels: "Sync call with client",
     promotion: "—",
     tier: "core",
     status: "Planned",
   },
   {
-    date: "2027-01-04",
+    date: "2027-03-04",
     deliverable: "Website banner (1 month: 4 – 29 Jan 2027)",
-    topic: "Bright Data banner on Kristiyan's official website",
+    topic: "Partner banner on Kristiyan's official website",
     channels: "Official website",
     promotion: "—",
     tier: "growth",
     status: "Proposed – Plan 2",
   },
   {
-    date: "2027-01-12",
+    date: "2027-03-12",
     deliverable: "Article / tutorial 4 of 4 (Core)",
-    topic: "Getting started with the Bright Data MCP Server for AI agents",
-    channels: "Medium + Front-end World + LinkedIn",
+    topic: "Getting started with the MCP server for your APIs for AI agents",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "core",
     status:
-      "Proposed – draft to Bright Data by Thu 7 Jan · requires amendment/renewal",
+      "Proposed – draft to client by Thu 7 Jan · requires RocketRide term",
   },
   {
-    date: "2027-01-12",
+    date: "2027-03-12",
     deliverable: "GitHub demo 3 of 3 (Core)",
-    topic: "bright-data-mcp-agent-starter (Next.js + MCP)",
+    topic: "partner-mcp-agent-starter (Next.js + MCP)",
     channels: "GitHub",
     promotion: "X.com",
     tier: "core",
-    status: "Proposed – requires amendment/renewal",
+    status: "Proposed – requires RocketRide term",
   },
   {
-    date: "2027-01-14",
-    deliverable: "Recipe 1 of 2 – best way to use Bright Data",
+    date: "2027-03-14",
+    deliverable: "Recipe 1 of 2 – product adoption pattern",
     topic: "Turn any page into LLM-ready Markdown with Web Unlocker",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium + LinkedIn",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Mon 11 Jan",
+    status: "Proposed – Plan 2 · draft to client by Mon 11 Jan",
   },
   {
-    date: "2027-01-21",
+    date: "2027-03-21",
     deliverable: "YouTube video 1 of 3",
-    topic: "Build a web-browsing AI agent in 20 minutes with Bright Data MCP",
+    topic: "Build a web-browsing AI agent in 20 minutes with RocketRide MCP",
     channels: "YouTube",
     promotion: "X.com + Medium + LinkedIn",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Mon 18 Jan",
+    status: "Proposed – Plan 2 · draft to client by Mon 18 Jan",
   },
   {
-    date: "2027-01-26",
+    date: "2027-03-26",
     deliverable: "Article / tutorial 7 of 12 (Plan 2 extra)",
     topic: "RAG with fresh web data: Web Unlocker → Markdown → vector DB",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Thu 21 Jan",
+    status: "Proposed – Plan 2 · draft to client by Thu 21 Jan",
   },
   {
-    date: "2027-02-09",
+    date: "2027-04-09",
     deliverable: "Article / tutorial 8 of 12 (Plan 2 extra)",
     topic: "Price monitoring with Web Scraper API – no scraper maintenance",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Thu 4 Feb",
+    status: "Proposed – Plan 2 · draft to client by Thu 4 Feb",
   },
   {
-    date: "2027-02-09",
+    date: "2027-04-09",
     deliverable: "GitHub demo 4 of 5 (Plan 2 extra)",
     topic: "price-tracker-nextjs (Web Scraper API + cron)",
     channels: "GitHub",
@@ -1795,7 +1742,7 @@ export const publishingItems: PublishItem[] = [
     status: "Proposed – Plan 2",
   },
   {
-    date: "2027-02-15",
+    date: "2027-04-15",
     deliverable: "Live session 3 of 3 – announcement (Plan 2 extra)",
     topic: "Announcement post",
     channels: "X.com, Medium",
@@ -1804,70 +1751,72 @@ export const publishingItems: PublishItem[] = [
     status: "Proposed – Plan 2",
   },
   {
-    date: "2027-02-18",
+    date: "2027-04-18",
     deliverable: "Live online session 3 of 3 (Plan 2 extra)",
     topic: "E-commerce data pipelines end-to-end, live demo + Q&A",
     channels: "Online – YouTube Live / LinkedIn Live (TBD)",
     promotion: "X.com + Medium",
     tier: "growth",
-    status: "Proposed – Plan 2 · agenda to Bright Data by Mon 15 Feb",
+    status: "Proposed – Plan 2 · agenda to client by Mon 15 Feb",
   },
   {
-    date: "2027-02-23",
+    date: "2027-04-23",
     deliverable: "Article / tutorial 9 of 12 (Plan 2 extra)",
-    topic: "Datasets vs scraping: when to use ready-made Bright Data datasets",
-    channels: "Medium + Front-end World + LinkedIn",
+    topic:
+      "Datasets vs scraping: when to use ready-made datasets vs custom scraping",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Thu 18 Feb",
+    status: "Proposed – Plan 2 · draft to client by Thu 18 Feb",
   },
   {
-    date: "2027-02-25",
+    date: "2027-04-25",
     deliverable: "YouTube video 2 of 3",
     topic: "Build a price tracker with Web Scraper API + Next.js",
     channels: "YouTube",
     promotion: "X.com + Medium + LinkedIn",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Mon 22 Feb",
+    status: "Proposed – Plan 2 · draft to client by Mon 22 Feb",
   },
   {
-    date: "2027-03-02",
+    date: "2027-05-02",
     deliverable: "Article / tutorial 10 of 12 (Plan 2 extra)",
     topic: "SERP API for developers: rank tracking in TypeScript",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Thu 25 Feb",
+    status: "Proposed – Plan 2 · draft to client by Thu 25 Feb",
   },
   {
-    date: "2027-03-11",
-    deliverable: "Recipe 2 of 2 – best way to use Bright Data",
+    date: "2027-05-11",
+    deliverable: "Recipe 2 of 2 – product adoption pattern",
     topic: "Geo-targeted SERP results for 10 countries with SERP API + proxies",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium + LinkedIn",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Mon 8 Mar",
+    status: "Proposed – Plan 2 · draft to client by Mon 8 Mar",
   },
   {
-    date: "2027-03-16",
+    date: "2027-05-16",
     deliverable: "Article / tutorial 11 of 12 (Plan 2 extra)",
     topic: "Scaling scrapers responsibly: rate limits, retries and compliance",
-    channels: "Medium + Front-end World + LinkedIn",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Thu 11 Mar",
+    status: "Proposed – Plan 2 · draft to client by Thu 11 Mar",
   },
   {
-    date: "2027-03-23",
+    date: "2027-05-23",
     deliverable: "Article / tutorial 12 of 12 (Plan 2 extra)",
-    topic: "From prototype to production: monitoring Bright Data jobs",
-    channels: "Medium + Front-end World + LinkedIn",
+    topic:
+      "From prototype to production: monitoring collection jobs in production",
+    channels: "Medium + Frontend World + LinkedIn",
     promotion: "X.com + Medium (Core) · LinkedIn (Plan 2)",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Thu 18 Mar",
+    status: "Proposed – Plan 2 · draft to client by Thu 18 Mar",
   },
   {
-    date: "2027-03-23",
+    date: "2027-05-23",
     deliverable: "GitHub demo 5 of 5 (Plan 2 extra)",
     topic: "serp-rank-tracker (SERP API + Postgres)",
     channels: "GitHub",
@@ -1876,19 +1825,19 @@ export const publishingItems: PublishItem[] = [
     status: "Proposed – Plan 2",
   },
   {
-    date: "2027-03-25",
+    date: "2027-05-25",
     deliverable: "YouTube video 3 of 3",
     topic: "SERP API: build an SEO rank tracker live",
     channels: "YouTube",
     promotion: "X.com + Medium + LinkedIn",
     tier: "growth",
-    status: "Proposed – Plan 2 · draft to Bright Data by Mon 22 Mar",
+    status: "Proposed – Plan 2 · draft to client by Mon 22 Mar",
   },
   {
-    date: "2027-03-29",
+    date: "2027-05-29",
     deliverable: "Product feedback report 2 of 2 (Plan 2 extra)",
     topic: "Term findings + recommendations",
-    channels: "Private – email to Bright Data",
+    channels: "Private – email to client",
     promotion: "—",
     tier: "growth",
     status: "Proposed – Plan 2",
@@ -1896,29 +1845,18 @@ export const publishingItems: PublishItem[] = [
 ];
 
 export const publishingMonths = [
-  {
-    id: "2026-11",
-    label: "November",
-    yearLabel: "2026",
-    year: 2026,
-    month: 10,
-  },
-  {
-    id: "2026-12",
-    label: "December",
-    yearLabel: "2026",
-    year: 2026,
-    month: 11,
-  },
   { id: "2027-01", label: "January", yearLabel: "2027", year: 2027, month: 0 },
   { id: "2027-02", label: "February", yearLabel: "2027", year: 2027, month: 1 },
   { id: "2027-03", label: "March", yearLabel: "2027", year: 2027, month: 2 },
+  { id: "2027-04", label: "April", yearLabel: "2027", year: 2027, month: 3 },
+  { id: "2027-05", label: "May", yearLabel: "2027", year: 2027, month: 4 },
+  { id: "2027-06", label: "June", yearLabel: "2027", year: 2027, month: 5 },
 ] as const;
 
 export const tierMeta: Record<PublishTier, { label: string; hint: string }> = {
   core: {
     label: "Plan 1 · Core",
-    hint: "Nov–Dec under the existing agreement. Jan–Mar needs an amendment.",
+    hint: "Foundation scope — articles, demos, live sessions, and one private report.",
   },
   growth: {
     label: "Plan 2 · Growth",
@@ -1926,22 +1864,23 @@ export const tierMeta: Record<PublishTier, { label: string; hint: string }> = {
   },
   addon: {
     label: "Additional service",
-    hint: "Written approval required. React Day Berlin is included in Plan 3+.",
+    hint: "Written approval required.",
   },
   pilot: {
-    label: "Pilot",
-    hint: "Before this five-month term.",
+    label: "Legacy pilot",
+    hint: "Not part of this RocketRide proposal.",
   },
 };
 
 export const publishingIntro = {
-  title: "Publishing plan — recommended Plan 2, Nov 2026 – Mar 2027",
-  body: "Shows the Plan 1 (Core) signed scope — 4 articles, 3 demos, 2 live sessions and 1 report — plus Plan 2 extras (8 articles, 5 demos, 8 Front-end World publications and 8 LinkedIn posts). Drafts are emailed to Bright Data about 3 business days before publishing for acceptance. Topics are proposed working titles. Weekdays only; no publishing 24 Dec – 1 Jan.",
+  title:
+    "Publishing plan — recommended Plan 2 (illustrative; 12-month contract)",
+  body: "Illustrative schedule for Plan 1 (Core) — 4 articles, 3 demos, 2 live sessions and 1 report — plus Plan 2 extras (workshops, MCP/RocketRide deliverables, distribution). Drafts are emailed to RocketRide about 3 business days before publishing for acceptance. Topics are proposed working titles. Weekdays only.",
 } as const;
 
 export const bonus = {
-  deadlineLabel: "15 November 2026",
-  deadlineIso: "2026-11-15",
+  deadlineLabel: "31 January 2027",
+  deadlineIso: "2027-01-31",
   recipeValue: 2000,
   items: [
     {
@@ -1952,12 +1891,12 @@ export const bonus = {
     {
       title: "Five business days from a launch",
       detail:
-        "Priority turnaround: content about new Bright Data launches published within 5 business days of the launch, subject to Bright Data's acceptance.",
+        "Priority turnaround: RocketRide 4.0 / Agent Swarms launch content published within 5 business days of a launch, subject to client acceptance.",
     },
     {
-      title: "Exclusivity holds",
+      title: "Category exclusivity (Plans 2–4)",
       detail:
-        "No paid promotion of the 10 listed competitors for the whole 5-month term, plus 3 months, as in the agreement.",
+        "When you choose Plan 2 or higher, proxy/data-pipeline category exclusivity applies for the active contract term only, as agreed in writing. Plan 1 stays non-exclusive.",
     },
   ],
 } as const;
@@ -1976,7 +1915,7 @@ export const heroStats = [
   {
     value: "250,000",
     label: "people reached annually",
-    detail: "Front-end World newsletter",
+    detail: "Frontend World newsletter",
     social: socialLinks.frontendWorld,
   },
   {
@@ -1993,7 +1932,7 @@ export const heroStats = [
   },
   {
     value: "3,000+",
-    label: "Front-end World followers",
+    label: "Frontend World followers",
     detail: "community",
     social: socialLinks.frontendWorld,
   },
@@ -2016,7 +1955,7 @@ export const whySection = {
   onStage: {
     headline: "13+ major IT conferences",
     summary:
-      "100,000+ people reached across in-person and online stages at Europe’s largest developer events — plus 250,000 readers annually through the Front-end World newsletter.",
+      "100,000+ people reached across in-person and online stages at Europe’s largest developer events — plus 250,000 readers annually through the Frontend World newsletter.",
     highlights: [
       "GitNation portfolio: React Summit, JSNation, AI Coding Summit, TestJS Summit and related stages",
       "Mix of keynotes, workshops, and live coding — web data, AI, React, TypeScript, and platform engineering",
@@ -2024,18 +1963,18 @@ export const whySection = {
     ] as const,
   },
   whatShips: {
-    lead: "Bright Data gets teachable assets — not slideware. Every major deliverable is built so a developer can fork, run, and adapt it.",
+    lead: "You get teachable assets — not slideware. Every major deliverable is built so a developer can fork, run, and adapt it.",
     items: [
       "Runnable GitHub repositories linked from every article, recipe, and demo",
-      "Medium tutorials, Front-end World publication, and LinkedIn distribution under Plan 2",
+      "Medium tutorials, Frontend World publication, and LinkedIn distribution under Plan 2",
       "YouTube walkthroughs, live sessions, and short clips for social channels",
       "Conference talks and workshops with Q&A tuned to data extraction and developer tooling",
       "Office hours and async support so teams can unblock integration questions",
     ] as const,
   },
   exclusivity: {
-    lead: "For the full term of this agreement, Kristiyan will not accept paid promotional work for direct competitors in the web data / proxy category:",
-    note: "Organic mentions, comparisons in educational content, and impartial technical coverage remain fine — paid endorsements and sponsorships for these brands do not.",
+    lead: "Plan 1 (€5,000/month) is non-exclusive — Kristiyan is not bound to turn down other paid DevRel, including competitor brands. From Plan 2 upward, category exclusivity applies for the active contract term only: no paid promotional work for direct competitors in RocketRide's category (names in the services agreement).",
+    note: "Organic mentions, comparisons in educational content, and impartial technical coverage remain fine — paid endorsements for listed competing brands do not, on Plans 2–4.",
   },
 } as const;
 
@@ -2054,14 +1993,14 @@ export const reach = [
   },
   {
     figure: "3K+",
-    label: "Front-end World followers",
+    label: "Frontend World followers",
     detail: "Community around the newsletter and publication",
     social: socialLinks.frontendWorld,
   },
   {
     figure: "250K+",
     label: "newsletter reach / year",
-    detail: "Front-end World — editorial reach to front-end engineers",
+    detail: "Frontend World — editorial reach to front-end engineers",
     social: socialLinks.frontendWorld,
   },
 ] as const;
@@ -2071,7 +2010,7 @@ export const credentials = [
     label: "DevRel",
     headline: "Professional with strong technical knowledge",
     detail:
-      "AI, application security, front-end, DevOps, React, TypeScript, and Docker. Launch narratives, demo apps, and education tracks designed for engineers evaluating Bright Data — from first API call to production patterns.",
+      "AI, application security, front-end, DevOps, React, TypeScript, and Docker. Launch narratives, demo apps, and education tracks designed for engineers evaluating your APIs and SDKs — from first API call to production patterns.",
   },
   {
     label: "Stage",
@@ -2134,13 +2073,17 @@ export function mailtoForPlan(id: PlanId) {
   const plan = plans.find((item) => item.id === id);
   if (!plan) throw new Error(`Unknown plan: ${id}`);
   const quote = quotes[id];
-  const subject = `BulgariTech × Bright Data — Plan ${plan.number} ${plan.name} (Nov 2026 – Mar 2027)`;
+  const subject = `BulgariTech DevRel — RocketRide Plan ${plan.number} ${plan.name} (12-month term)`;
   const body = [
     "Hello,",
     "",
-    `We would like to proceed with Plan ${plan.number} – ${plan.name} (${formatEur(quote.monthly)} per month, November 2026 – March 2027, ${formatEur(quote.term)} for the term).`,
+    `We would like to proceed with Plan ${plan.number} – ${plan.name} for RocketRide (${formatEur(quote.monthly)} per month for a ${TERM_MONTHS}-month term).${
+      plan.id === "core"
+        ? " We understand Plan 1 is non-exclusive (no no-competitors clause)."
+        : " We understand this plan includes category exclusivity for competitor brands."
+    }`,
     "",
-    "Please send the next steps, including an amendment for any term beyond 31 December 2026.",
+    "Please send the next steps and a draft services agreement.",
     "",
     "Thank you.",
   ].join("\n");
@@ -2148,7 +2091,7 @@ export function mailtoForPlan(id: PlanId) {
 }
 
 export const terminalScript = [
-  { kind: "cmd" as const, text: "npx brightdata partner --plan=growth" },
+  { kind: "cmd" as const, text: "npx devrel-proposal --plan=growth" },
   { kind: "out" as const, text: "resolving BulgariTech partnership…" },
   {
     kind: "out" as const,
@@ -2156,13 +2099,13 @@ export const terminalScript = [
   },
   {
     kind: "out" as const,
-    text: `list ${formatEur(quotes.growth.list)} · term ${formatEur(quotes.growth.term)} · save ${quotes.growth.savingPct}%`,
+    text: `list ${formatEur(quotes.growth.list)} · ${formatEur(quotes.growth.monthly)}/month · save ${quotes.growth.savingPct}%`,
   },
   {
     kind: "out" as const,
     text: `value per €1 · ${quotes.growth.valuePerEuro.toFixed(2)} · best of four plans`,
   },
-  { kind: "out" as const, text: "bonus window open until 15 Nov 2026" },
+  { kind: "out" as const, text: "bonus window open until 31 Jan 2027" },
   { kind: "ok" as const, text: "ready." },
 ];
 

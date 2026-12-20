@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Agreement } from "@/components/Agreement";
 import { Plans } from "@/components/Plans";
 import { PlansPrintSheet } from "@/components/PlansPrintSheet";
 import { PrintPlansOnLoad } from "@/components/PrintPlansOnLoad";
@@ -18,7 +17,6 @@ export default function PlansPage() {
       <Suspense fallback={null}>
         <PrintPlansOnLoad />
       </Suspense>
-      <Agreement />
       <Plans />
       <PlansPrintSheet />
     </>

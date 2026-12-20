@@ -4,7 +4,6 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
   audience,
-  competitors,
   credentials,
   identity,
   profiles,
@@ -132,16 +131,6 @@ export function Why() {
           <Reveal className="rounded-3xl border border-line bg-bg-raise p-6 md:col-span-6 lg:col-span-4">
             <p className="kicker">Exclusivity, included</p>
             <p className="mt-3 max-w-3xl text-muted">{whySection.exclusivity.lead}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {competitors.map((name) => (
-                <li
-                  key={name}
-                  className="rounded-full border border-line px-3 py-1 font-mono text-xs tracking-wide text-fg"
-                >
-                  {name}
-                </li>
-              ))}
-            </ul>
             <p className="mt-4 max-w-3xl text-sm text-faint">{whySection.exclusivity.note}</p>
           </Reveal>
 

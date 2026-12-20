@@ -11,6 +11,9 @@ import {
   isNewPlanFeature,
   mailtoForPlan,
   planCtaEnabled,
+  planCommercialLede,
+  planCommercialTermsLine,
+  planLineDisplayLabel,
   planLines,
   planOrder,
   plans,
@@ -30,17 +33,25 @@ export function Plans() {
   const [focus, setFocus] = useState<PlanId>("growth");
 
   return (
-    <section id="plans" className="print-break scroll-mt-28 py-20 md:py-28" aria-labelledby="choose">
+    <section
+      id="plans"
+      className="print-break scroll-mt-28 py-20 md:py-28"
+      aria-labelledby="choose"
+    >
       <div className="mx-auto site-wrap px-5 md:px-8">
         <SectionHeading
           id="choose"
-          index="02"
+          index="01"
           kicker="Plans"
           title="Choose your plan."
-          lede={`All prices are per month (${TERM_MONTHS}-month term). Each plan includes the previous one.`}
+          lede={planCommercialLede}
         />
 
-        <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Highlight a plan">
+        <div
+          className="mt-8 flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Highlight a plan"
+        >
           {plans.map((plan) => (
             <button
               key={plan.id}
@@ -60,11 +71,7 @@ export function Plans() {
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {plans.map((plan, index) => (
-            <Reveal
-              key={plan.id}
-              delay={index * 0.04}
-              className="h-full"
-            >
+            <Reveal key={plan.id} delay={index * 0.04} className="h-full">
               <PlanCard
                 plan={plan}
                 quote={quotes[plan.id]}
@@ -78,20 +85,35 @@ export function Plans() {
         <div className="mt-14 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="kicker">Compare scope</p>
-            <h3 id="plan-compare" className="mt-2 font-display text-2xl text-fg">
+            <h3
+              id="plan-compare"
+              className="mt-2 font-display text-2xl text-fg"
+            >
               What is included — and what is not
             </h3>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              Green means the plan includes it. Grey means it does not. Quantities are for the full{" "}
-              {TERM_MONTHS}-month term.
+              Green means the plan includes it. Grey means it does not.
+              Quantities are for the full {TERM_MONTHS}-month term.
             </p>
             <PlanLegend />
           </div>
-          <div className="no-print flex flex-wrap gap-2" role="group" aria-label="Export the scope comparison">
-            <button type="button" className={buttonClass("ghost")} onClick={downloadScopeCsv}>
+          <div
+            className="no-print flex flex-wrap gap-2"
+            role="group"
+            aria-label="Export the scope comparison"
+          >
+            <button
+              type="button"
+              className={buttonClass("ghost")}
+              onClick={downloadScopeCsv}
+            >
               Export CSV
             </button>
-            <button type="button" className={buttonClass("ghost")} onClick={exportScopePdf}>
+            <button
+              type="button"
+              className={buttonClass("ghost")}
+              onClick={exportScopePdf}
+            >
               Export PDF
             </button>
           </div>
@@ -105,12 +127,16 @@ export function Plans() {
         >
           <table className="compare-table w-full min-w-[860px] text-left text-sm">
             <caption className="sr-only">
-              Comparison of Plan 1 Core, Plan 2 Growth, Plan 3 Pro and Plan 4 Elite for November 2026 to
-              March 2027. Green cells are included. Grey cells are not included.
+              Comparison of Plan 1 Core, Plan 2 Growth, Plan 3 Pro and Plan 4
+              Elite for a twelve-month term. Green cells are included. Grey
+              cells are not included.
             </caption>
             <thead>
               <tr>
-                <th scope="col" className="compare-feature-col compare-head-cell">
+                <th
+                  scope="col"
+                  className="compare-feature-col compare-head-cell"
+                >
                   Included over {TERM_MONTHS} months
                 </th>
                 {planOrder.map((id) => {
@@ -120,13 +146,21 @@ export function Plans() {
                     <th
                       key={id}
                       scope="col"
-                      className={cn("compare-plan-col compare-head-cell", focus === id && "is-focus")}
+                      className={cn(
+                        "compare-plan-col compare-head-cell",
+                        focus === id && "is-focus",
+                      )}
                     >
                       <span className="block font-mono text-[10px] tracking-wide text-faint uppercase">
                         Plan {plan?.number}
                         {plan?.recommended ? " · Recommended" : ""}
                       </span>
-                      <span className={cn("mt-1 block font-display text-lg", id === "growth" && "text-blue")}>
+                      <span
+                        className={cn(
+                          "mt-1 block font-display text-lg",
+                          id === "growth" && "text-blue",
+                        )}
+                      >
                         {plan?.name}
                       </span>
                       <span className="mt-1 block font-mono text-xs tabular-nums text-muted">
@@ -140,13 +174,17 @@ export function Plans() {
             <tbody>
               {planLines.map((line) => (
                 <tr key={line.id} className="compare-row">
-                    <th scope="row" className="compare-feature-col compare-feature-cell">
-                      <span className="block font-medium text-fg">{line.label}</span>
-                      {line.basis ? <span className="plan-feature__basis">{line.basis}</span> : null}
-                      <span className="mt-0.5 block font-normal text-faint">
-                        {line.where ?? serviceById(line.serviceId).unit}
-                      </span>
-                    </th>
+                  <th
+                    scope="row"
+                    className="compare-feature-col compare-feature-cell"
+                  >
+                    <span className="block font-medium text-fg">
+                      {line.label}
+                    </span>
+                    <span className="mt-0.5 block font-normal text-faint">
+                      {line.where ?? serviceById(line.serviceId).unit}
+                    </span>
+                  </th>
                   {planOrder.map((id) => (
                     <CompareCell
                       key={id}
@@ -160,15 +198,24 @@ export function Plans() {
               ))}
               {includedInEveryPlan.map((row) => (
                 <tr key={row.label} className="compare-row">
-                  <th scope="row" className="compare-feature-col compare-feature-cell">
-                    <span className="block font-medium text-fg">{row.label}</span>
-                    <span className="plan-feature__basis">{row.basis}</span>
-                    <span className="mt-0.5 block font-normal text-faint">{row.where}</span>
+                  <th
+                    scope="row"
+                    className="compare-feature-col compare-feature-cell"
+                  >
+                    <span className="block font-medium text-fg">
+                      {row.label}
+                    </span>
+                    <span className="mt-0.5 block font-normal text-faint">
+                      {row.where}
+                    </span>
                   </th>
                   {planOrder.map((id) => (
                     <td
                       key={id}
-                      className={cn("compare-plan-col compare-cell compare-cell--in", focus === id && "is-focus")}
+                      className={cn(
+                        "compare-plan-col compare-cell compare-cell--in",
+                        focus === id && "is-focus",
+                      )}
                     >
                       <InclusionMark included />
                       <span className="compare-cell__qty">{row.value}</span>
@@ -187,7 +234,10 @@ export function Plans() {
             </tfoot>
           </table>
         </div>
-        <p className="mt-3 text-xs text-faint lg:hidden">Swipe the table sideways to compare all four plans.</p>
+        <p className="mt-4 text-sm text-muted">{planCommercialTermsLine}</p>
+        <p className="mt-3 text-xs text-faint lg:hidden">
+          Swipe the table sideways to compare all four plans.
+        </p>
       </div>
     </section>
   );
@@ -224,10 +274,14 @@ function PlanCard({
   onFocus: () => void;
 }) {
   const previous = previousPlanId(plan.id);
-  const previousPlan = previous ? plans.find((item) => item.id === previous) : null;
+  const previousPlan = previous
+    ? plans.find((item) => item.id === previous)
+    : null;
   const included = planLines.filter((line) => line.quantities[plan.id] > 0);
   const excluded = planLines.filter((line) => line.quantities[plan.id] === 0);
-  const newFeatures = planLines.filter((line) => isNewPlanFeature(line, plan.id));
+  const newFeatures = planLines.filter((line) =>
+    isNewPlanFeature(line, plan.id),
+  );
 
   return (
     <article
@@ -261,11 +315,11 @@ function PlanCard({
           <p className="plan-card__save">
             <span>Save {quote.savingPct}% vs list</span>
           </p>
-        ) : (
+        ) : plan.id === "core" ? (
           <p className="plan-card__save">
-            <span>Signed rate</span>
+            <span>Non-exclusive · no competitor clause</span>
           </p>
-        )}
+        ) : null}
         <p className="plan-card__summary">{plan.summary}</p>
         {previousPlan ? (
           <p className="plan-card__stack">
@@ -276,12 +330,18 @@ function PlanCard({
             {newFeatures.length > 0 ? (
               <>
                 {" "}
-                plus <span className="font-medium text-fg">{newFeatures.length} additions</span>.
+                plus{" "}
+                <span className="font-medium text-fg">
+                  {newFeatures.length} additions
+                </span>
+                .
               </>
             ) : null}
           </p>
         ) : (
-          <p className="plan-card__stack">Baseline scope — higher plans add on top.</p>
+          <p className="plan-card__stack">
+            Baseline scope — higher plans add on top.
+          </p>
         )}
       </div>
 
@@ -296,7 +356,7 @@ function PlanCard({
               key={line.id}
               included
               quantity={quantityLabel(line, plan.id)}
-              label={line.label}
+              label={planLineDisplayLabel(line, line.quantities[plan.id])}
               isNew={isNewPlanFeature(line, plan.id)}
             />
           ))}
@@ -323,7 +383,9 @@ function PlanCard({
             </ul>
           </>
         ) : (
-          <p className="plan-scope-kicker plan-scope-kicker--in">Nothing left out of this list</p>
+          <p className="plan-scope-kicker plan-scope-kicker--in">
+            Nothing left out of this list
+          </p>
         )}
 
         {planCtaEnabled(plan.id) ? (
@@ -357,7 +419,10 @@ function FeatureRow({
 
   return (
     <li
-      className={cn("plan-feature", included ? "plan-feature--in" : "plan-feature--out")}
+      className={cn(
+        "plan-feature",
+        included ? "plan-feature--in" : "plan-feature--out",
+      )}
       aria-label={
         included
           ? `${label}, included${quantity && quantity !== "Included" ? `, ${quantity}` : ""}`
@@ -368,7 +433,12 @@ function FeatureRow({
       <div className="plan-feature__content">
         {included && quantity ? (
           <div className="plan-feature__main">
-            <span className={cn("plan-feature__qty", qtyTone && `plan-feature__qty--${qtyTone}`)}>
+            <span
+              className={cn(
+                "plan-feature__qty",
+                qtyTone && `plan-feature__qty--${qtyTone}`,
+              )}
+            >
               {quantity}
             </span>
             <span className="plan-feature__label">
@@ -388,7 +458,8 @@ function FeatureRow({
 }
 
 function quantityDisplayTone(quantity: string) {
-  if (/^\d+$/.test(quantity) || /^\d+ mo$/.test(quantity) || quantity === "Yes") return "num";
+  if (/^\d+$/.test(quantity) || /^\d+ mo$/.test(quantity) || quantity === "Yes")
+    return "num";
   return "text";
 }
 
@@ -415,8 +486,12 @@ function CompareCell({
       {included ? (
         <>
           <InclusionMark included />
-          <span className="compare-cell__qty">{quantityLabel(line, planId)}</span>
-          {isNewPlanFeature(line, planId) ? <span className="plan-new">New</span> : null}
+          <span className="compare-cell__qty">
+            {quantityLabel(line, planId)}
+          </span>
+          {isNewPlanFeature(line, planId) ? (
+            <span className="plan-new">New</span>
+          ) : null}
         </>
       ) : (
         <>
@@ -430,7 +505,10 @@ function CompareCell({
 
 function InclusionMark({ included }: { included: boolean }) {
   return (
-    <span className={cn("plan-mark", included ? "plan-mark--in" : "plan-mark--out")} aria-hidden="true">
+    <span
+      className={cn("plan-mark", included ? "plan-mark--in" : "plan-mark--out")}
+      aria-hidden="true"
+    >
       {included ? (
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
           <path
@@ -527,4 +605,3 @@ function exportScopePdf() {
     });
   });
 }
-

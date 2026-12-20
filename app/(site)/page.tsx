@@ -20,17 +20,22 @@ const jsonLd = {
     "@type": "Organization",
     name: identity.company,
   },
-  about: `Developer relations partnership proposal for ${identity.counterparty}.`,
+  about:
+    "Vendor-neutral developer relations partnership proposal (customise per client).",
 };
 
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SectionRail />
       <p className="site-wrap hidden px-5 pt-6 text-sm print:block">
-        {identity.company} ({identity.person}) — DevRel partnership proposal for {identity.counterparty}.{" "}
-        {identity.dateLabel}. {identity.termLong}. All prices EUR. Not an official Bright Data website.
+        {identity.company} ({identity.person}) — DevRel partnership proposal for{" "}
+        {identity.counterparty}. {identity.dateLabel}. {identity.termLong}. All
+        prices EUR. Template — not any client&apos;s official site.
       </p>
       <Hero />
       <Speaking />

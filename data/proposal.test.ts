@@ -20,17 +20,21 @@ import {
 test("plan quotes follow the workbook formulas", () => {
   for (const quote of Object.values(quotes)) {
     const list = planLines.reduce(
-      (sum, line) => sum + serviceById(line.serviceId).price * line.quantities[quote.id],
+      (sum, line) =>
+        sum + serviceById(line.serviceId).price * line.quantities[quote.id],
       0,
     );
     assert.equal(quote.list, list);
     assert.equal(quote.term, quote.monthly * TERM_MONTHS);
     assert.equal(quote.saving, quote.list - quote.term);
-    assert.equal(quote.savingPct, Math.round((quote.saving / quote.list) * 100));
+    assert.equal(
+      quote.savingPct,
+      Math.round((quote.saving / quote.list) * 100),
+    );
   }
 });
 
-test("quoted figures match the November 2026 workbook", () => {
+test("quoted figures match the January 2027 RocketRide workbook", () => {
   assert.deepEqual(
     {
       list: quotes.core.list,
@@ -38,7 +42,7 @@ test("quoted figures match the November 2026 workbook", () => {
       pct: quotes.core.savingPct,
       perEuro: quotes.core.valuePerEuro,
     },
-    { list: 18500, term: 25000, pct: -35, perEuro: 0.74 },
+    { list: 18500, term: 60000, pct: -224, perEuro: 0.31 },
   );
   assert.deepEqual(
     {
@@ -47,7 +51,7 @@ test("quoted figures match the November 2026 workbook", () => {
       pct: quotes.growth.savingPct,
       perEuro: quotes.growth.valuePerEuro,
     },
-    { list: 61800, term: 59995, pct: 3, perEuro: 1.03 },
+    { list: 136300, term: 120000, pct: 12, perEuro: 1.14 },
   );
   assert.deepEqual(
     {
@@ -56,7 +60,7 @@ test("quoted figures match the November 2026 workbook", () => {
       pct: quotes.pro.savingPct,
       perEuro: quotes.pro.valuePerEuro,
     },
-    { list: 117200, term: 79995, pct: 32, perEuro: 1.47 },
+    { list: 199200, term: 180000, pct: 10, perEuro: 1.11 },
   );
   assert.deepEqual(
     {
@@ -65,13 +69,15 @@ test("quoted figures match the November 2026 workbook", () => {
       pct: quotes.elite.savingPct,
       perEuro: quotes.elite.valuePerEuro,
     },
-    { list: 221600, term: 114995, pct: 48, perEuro: 1.93 },
+    { list: 332100, term: 264000, pct: 21, perEuro: 1.26 },
   );
   assert.equal(bestValuePlanId, "elite");
 });
 
 test("Elite quantities match the agreed Plan 4 scope", () => {
-  const byId = Object.fromEntries(planLines.map((line) => [line.id, line.quantities.elite]));
+  const byId = Object.fromEntries(
+    planLines.map((line) => [line.id, line.quantities.elite]),
+  );
   assert.deepEqual(
     {
       articles: byId.articles,
@@ -83,13 +89,16 @@ test("Elite quantities match the agreed Plan 4 scope", () => {
       youtube: byId.youtube,
       recipes: byId.recipes,
       banner: byId.banner,
-      india: byId.india,
+      mcp: byId.mcp,
+      rocketride40: byId["rocketride-40"],
+      agentSwarms: byId["agent-swarms"],
       workshops: byId.workshops,
       talks: byId.talks,
       hackathons: byId.hackathons,
       articleAd: byId["article-ad"],
       brand: byId.brand,
       collab: byId.collab,
+      exclusivity: byId.exclusivity,
     },
     {
       articles: 16,
@@ -100,20 +109,25 @@ test("Elite quantities match the agreed Plan 4 scope", () => {
       few: 16,
       youtube: 10,
       recipes: 6,
-      banner: 5,
-      india: 1,
-      workshops: 3,
+      banner: 12,
+      mcp: 3,
+      rocketride40: 2,
+      agentSwarms: 3,
+      workshops: 4,
       talks: 5,
       hackathons: 5,
-      articleAd: 6,
+      articleAd: 12,
       brand: 5,
       collab: 3,
+      exclusivity: 12,
     },
   );
 });
 
 test("Growth quantities match the agreed Plan 2 scope", () => {
-  const byId = Object.fromEntries(planLines.map((line) => [line.id, line.quantities.growth]));
+  const byId = Object.fromEntries(
+    planLines.map((line) => [line.id, line.quantities.growth]),
+  );
   assert.deepEqual(
     {
       articles: byId.articles,
@@ -125,7 +139,11 @@ test("Growth quantities match the agreed Plan 2 scope", () => {
       youtube: byId.youtube,
       recipes: byId.recipes,
       banner: byId.banner,
-      india: byId.india,
+      mcp: byId.mcp,
+      rocketride40: byId["rocketride-40"],
+      agentSwarms: byId["agent-swarms"],
+      workshops: byId.workshops,
+      exclusivity: byId.exclusivity,
     },
     {
       articles: 8,
@@ -137,13 +155,19 @@ test("Growth quantities match the agreed Plan 2 scope", () => {
       youtube: 3,
       recipes: 3,
       banner: 1,
-      india: 1,
+      mcp: 1,
+      rocketride40: 1,
+      agentSwarms: 1,
+      workshops: 2,
+      exclusivity: 12,
     },
   );
 });
 
-test("Core quantities match the signed agreement", () => {
-  const byId = Object.fromEntries(planLines.map((line) => [line.id, line.quantities.core]));
+test("Core quantities match the foundation plan", () => {
+  const byId = Object.fromEntries(
+    planLines.map((line) => [line.id, line.quantities.core]),
+  );
   assert.deepEqual(
     {
       articles: byId.articles,
@@ -157,25 +181,29 @@ test("Core quantities match the signed agreement", () => {
 
 test("scope comparison csv matches the plan table", () => {
   assert.equal(compareQuantityLabel("articles", 4), "4");
-  assert.equal(compareQuantityLabel("india", 1), "Yes");
   assert.equal(compareQuantityLabel("banner", 1), "1 mo");
   assert.equal(compareQuantityLabel("linkedin", 0), "Not included");
 
   const csv = scopeComparisonCsv().replace(/^\uFEFF/, "");
   const lines = csv.split("\r\n");
-  const articles = lines.find((line) => line.startsWith("Sponsored articles / tutorials,"));
+  const articles = lines.find((line) =>
+    line.startsWith("Sponsored articles / tutorials,"),
+  );
   const linkedin = lines.find((line) => line.startsWith("LinkedIn posts,"));
-  const banner = lines.find((line) => line.startsWith("Bright Data banner"));
+  const banner = lines.find((line) => line.startsWith("Partner banner"));
   const monthly = lines.find((line) => line.startsWith("Price per month,"));
 
   assert.equal(
     articles,
-    "Sponsored articles / tutorials,Agreement + proposed,Medium (proposed) + promotion on X.com and Medium,4,8,12,16",
+    "Sponsored articles / tutorials,Medium + X.com,4,8,12,16",
   );
-  assert.equal(linkedin, 'LinkedIn posts,,"31,000+ followers",Not included,8,12,16');
+  assert.equal(
+    linkedin,
+    'LinkedIn posts,"31,000+ followers",Not included,8,12,16',
+  );
   assert.equal(
     banner,
-    "Bright Data banner on Kristiyan's official website,,per month,Not included,1 mo,3 mo,5 mo",
+    "Partner banner on Kristiyan's official website,per month,Not included,1 mo,3 mo,12 mo",
   );
   assert.ok(monthly?.includes(formatEur(quotes.core.monthly)));
   assert.ok(monthly?.includes(formatEur(quotes.growth.monthly)));
@@ -184,16 +212,16 @@ test("scope comparison csv matches the plan table", () => {
 });
 
 test("audience totals exclude shared, unpublished and Vilnius attendee figures", () => {
-  assert.equal(audience.pastInPerson, 35600);
-  assert.equal(audience.pastOnline, 40000);
-  assert.equal(audience.pastCombined, 75600);
-  assert.equal(audience.upcomingInPerson, 6800);
-  assert.equal(audience.upcomingOnline, 20000);
-  assert.equal(audience.allCombined, 102400);
-  assert.equal(audience.pastEvents, 15);
-  assert.equal(audience.upcomingEvents, 7);
-  assert.equal(audience.events2026, 17);
-  assert.equal(speakingEvents.length, 22);
+  assert.equal(audience.pastInPerson, 37100);
+  assert.equal(audience.pastOnline, 50000);
+  assert.equal(audience.pastCombined, 87100);
+  assert.equal(audience.upcomingInPerson, 1000);
+  assert.equal(audience.upcomingOnline, 0);
+  assert.equal(audience.allCombined, 88100);
+  assert.equal(audience.pastEvents, 17);
+  assert.equal(audience.upcomingEvents, 2);
+  assert.equal(audience.events2026, 14);
+  assert.equal(speakingEvents.length, 19);
 });
 
 test("content and social reach headline sums newsletter and social followers", () => {
@@ -207,6 +235,10 @@ test("content and social reach headline sums newsletter and social followers", (
 });
 
 test("publishing calendar covers every scheduled row in the term", () => {
-  assert.equal(publishingItems.length, 42);
-  assert.ok(publishingItems.every((item) => item.date >= "2026-11-01" && item.date <= "2027-03-31"));
+  assert.equal(publishingItems.length, 32);
+  assert.ok(
+    publishingItems.every(
+      (item) => item.date >= "2027-01-01" && item.date <= "2027-06-30",
+    ),
+  );
 });

@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import {
   formatEur,
   identity,
+  isCalculatorService,
   planOrder,
   plans,
   serviceCategories,
@@ -25,10 +26,14 @@ import {
 } from "@/data/quote";
 
 export function ServiceCalculator() {
-  const [quantities, setQuantities] = useState<QuoteQuantities>(emptyQuantities);
+  const [quantities, setQuantities] =
+    useState<QuoteQuantities>(emptyQuantities);
   const [preset, setPreset] = useState<PlanId | "custom">("custom");
   const quote = useMemo(() => buildQuote(quantities), [quantities]);
-  const grouped = useMemo(() => quoteLinesByCategory(quote.lines), [quote.lines]);
+  const grouped = useMemo(
+    () => quoteLinesByCategory(quote.lines),
+    [quote.lines],
+  );
   const hasItems = quote.lines.length > 0;
 
   function setQuantity(id: string, value: number) {
@@ -59,7 +64,11 @@ export function ServiceCalculator() {
   }
 
   return (
-    <section id="calculator" className="scroll-mt-28 py-20 md:py-28" aria-labelledby="calculator-title">
+    <section
+      id="calculator"
+      className="scroll-mt-28 py-20 md:py-28"
+      aria-labelledby="calculator-title"
+    >
       <div className="calculator-ui site-wrap px-5 md:px-8">
         <SectionHeading
           id="calculator-title"
@@ -69,25 +78,45 @@ export function ServiceCalculator() {
           lede="Set how many of each service you want. The total updates as you go. Start from a plan or from zero — then export only the selected lines."
         />
 
-        <nav className="no-print mt-8 flex flex-wrap gap-2" aria-label="On this page">
+        <nav
+          className="no-print mt-8 flex flex-wrap gap-2"
+          aria-label="On this page"
+        >
           <a href="#services" className={buttonClass("ghost")}>
             Catalogue
           </a>
-          <a href="#calculator" className={buttonClass("primary")} aria-current="page">
+          <a
+            href="#calculator"
+            className={buttonClass("primary")}
+            aria-current="page"
+          >
             Custom mix
           </a>
         </nav>
 
         <div className="no-print mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <p className="font-mono text-[11px] tracking-widest text-faint uppercase">Start from</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Start from a plan">
-            <PresetChip active={preset === "custom" && !hasItems} onClick={reset}>
+          <p className="font-mono text-[11px] tracking-widest text-faint uppercase">
+            Start from
+          </p>
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Start from a plan"
+          >
+            <PresetChip
+              active={preset === "custom" && !hasItems}
+              onClick={reset}
+            >
               Empty
             </PresetChip>
             {planOrder.map((id) => {
               const plan = plans.find((item) => item.id === id);
               return (
-                <PresetChip key={id} active={preset === id} onClick={() => applyPlan(id)}>
+                <PresetChip
+                  key={id}
+                  active={preset === id}
+                  onClick={() => applyPlan(id)}
+                >
                   Plan {plan?.number} · {plan?.name}
                 </PresetChip>
               );
@@ -98,8 +127,12 @@ export function ServiceCalculator() {
         <div className="calculator-summary no-print sticky top-20 z-20 mt-8 rounded-3xl border border-line bg-card/95 p-4 shadow-lg backdrop-blur-md md:p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="font-mono text-[11px] tracking-widest text-faint uppercase">Selected total</p>
-              <p className="mt-1 font-display text-3xl tabular-nums text-fg">{formatEur(quote.total)}</p>
+              <p className="font-mono text-[11px] tracking-widest text-faint uppercase">
+                Selected total
+              </p>
+              <p className="mt-1 font-display text-3xl tabular-nums text-fg">
+                {formatEur(quote.total)}
+              </p>
               <p className="mt-1 text-sm text-muted">
                 {hasItems
                   ? `${quote.lines.length} service${quote.lines.length === 1 ? "" : "s"} · ${quote.itemCount} unit${quote.itemCount === 1 ? "" : "s"} · gross EUR`
@@ -124,11 +157,19 @@ export function ServiceCalculator() {
                 Export PDF
               </button>
               {hasItems ? (
-                <a href={mailtoForQuote(quote.lines, quote.total)} className={buttonClass("primary")}>
+                <a
+                  href={mailtoForQuote(quote.lines, quote.total)}
+                  className={buttonClass("primary")}
+                >
                   Email this quote
                 </a>
               ) : (
-                <span className={cn(buttonClass("primary"), "pointer-events-none opacity-40")}>
+                <span
+                  className={cn(
+                    buttonClass("primary"),
+                    "pointer-events-none opacity-40",
+                  )}
+                >
                   Email this quote
                 </span>
               )}
@@ -138,13 +179,18 @@ export function ServiceCalculator() {
 
         <div className="mt-8 space-y-8">
           {serviceCategories.map((group) => {
-            const rows = services.filter((service) => service.category === group.id);
+            const rows = services.filter(
+              (service) =>
+                service.category === group.id && isCalculatorService(service),
+            );
             return (
               <section key={group.id} aria-labelledby={`calc-${group.id}`}>
                 <h3 id={`calc-${group.id}`} className="font-display text-2xl">
                   {group.id}
                 </h3>
-                <p className="mt-1 max-w-3xl text-sm text-muted">{group.blurb}</p>
+                <p className="mt-1 max-w-3xl text-sm text-muted">
+                  {group.blurb}
+                </p>
                 <ul className="mt-3 divide-y divide-line rounded-2xl border border-line">
                   {rows.map((service) => (
                     <CalculatorRow
@@ -161,13 +207,19 @@ export function ServiceCalculator() {
         </div>
       </div>
 
-      <div id="calculator-print" className="calculator-print" hidden={!hasItems} aria-hidden={!hasItems}>
+      <div
+        id="calculator-print"
+        className="calculator-print"
+        hidden={!hasItems}
+        aria-hidden={!hasItems}
+      >
         <p className="calculator-print__kicker">
           {identity.company} · {identity.person}
         </p>
         <h1 className="calculator-print__title">Custom service quote</h1>
         <p className="calculator-print__lede">
-          For {identity.counterparty} · {identity.dateLabel} · {identity.termLong}
+          For {identity.counterparty} · {identity.dateLabel} ·{" "}
+          {identity.termLong}
         </p>
         {grouped.map((group) => (
           <section key={group.id} className="calculator-print__group">
@@ -281,7 +333,9 @@ function QtyStepper({
         pattern="[0-9]*"
         aria-label={`${name} quantity`}
         value={quantity}
-        onChange={(event) => onQuantity(id, Number.parseInt(event.target.value, 10) || 0)}
+        onChange={(event) =>
+          onQuantity(id, Number.parseInt(event.target.value, 10) || 0)
+        }
         className="h-11 w-12 border-0 bg-transparent text-center font-mono text-sm tabular-nums text-fg outline-none"
       />
       <button

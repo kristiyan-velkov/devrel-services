@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BrightDataLogo } from "@/components/BrightDataLogo";
 import { HeroGlobe } from "@/components/HeroGlobe";
 import { buttonClass } from "@/lib/buttons";
 import { media } from "@/lib/media";
@@ -21,27 +20,23 @@ export function Hero() {
       <div className="relative site-wrap grid gap-10 px-5 pt-16 pb-14 md:px-8 md:pt-24 lg:grid-cols-12 lg:pt-28">
         <div className="lg:col-span-7">
           <h1 className="max-w-xl font-display text-[2.7rem] leading-[0.98] text-fg sm:text-6xl lg:text-7xl">
-            <span className="sr-only">
-              Put Bright Data in front of {formatContentSocialReachHeadline()} people.
-            </span>
-            <span aria-hidden className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              Put
-              <BrightDataLogo decorative className="h-[0.82em] min-h-8 w-auto sm:min-h-9 lg:min-h-10" />
-              in front of
-            </span>{" "}
-            <span aria-hidden className="text-[var(--blue-strong)]">
+            Put your brand in front of{" "}
+            <span className="text-[var(--blue-strong)]">
               {formatContentSocialReachHeadline()} people.
             </span>
           </h1>
           <p className="mt-4 max-w-xl font-mono text-xs leading-relaxed text-faint">
-            Combined reach across {contentSocialReach.headlineChannels} — blog posts, newsletter,
-            and social channels (conference stages are additional).
+            Combined reach across {contentSocialReach.headlineChannels} — blog
+            posts, newsletter, and social channels (conference stages are
+            additional).
           </p>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            I&apos;m <strong className="font-medium text-fg">{identity.person}</strong> — I help
-            developer brands reach engineers through conference stages, newsletters, and
-            production-ready demos. This proposal outlines a five-month DevRel partnership with{" "}
-            {identity.counterparty} ({identity.termLong}).
+            I&apos;m{" "}
+            <strong className="font-medium text-fg">{identity.person}</strong> —
+            I help developer-facing companies reach engineers through conference
+            stages, newsletters, and production-ready demos. This five-month
+            DevRel proposal ({identity.termLong}) is written so you can send it
+            to any developer-facing company.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {heroRoles.map((role) => (
@@ -62,8 +57,8 @@ export function Hero() {
             </Link>
           </div>
           <p className="mt-4 max-w-xl font-mono text-xs leading-relaxed text-faint">
-            Personal proposal from {identity.person}. Delivered via {identity.company}. Not an
-            official Bright Data website.
+            Proposal template from {identity.person} · {identity.company}. Not
+            an official website of any single vendor.
           </p>
         </div>
 
@@ -85,8 +80,8 @@ export function Hero() {
                 DevRel · Tech speaker · Docker Captain · SpaceX AI Ambassador
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                Book author, blogger, and principal front-end engineer — focused on AI, security,
-                and adoption-ready developer content.
+                Book author, blogger, and principal front-end engineer — focused
+                on AI, security, and adoption-ready developer content.
               </p>
               <p className="kicker mt-5">Find me online</p>
               <ul className="mt-2.5 flex flex-wrap gap-2">
@@ -114,10 +109,17 @@ export function Hero() {
         <div className="lg:col-span-12">
           <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {heroStats.map((stat) => (
-              <div key={stat.label} className="glass flex flex-col rounded-2xl px-4 py-4">
-                <dt className="font-display text-2xl text-fg tabular-nums">{stat.value}</dt>
+              <div
+                key={stat.label}
+                className="glass flex flex-col rounded-2xl px-4 py-4"
+              >
+                <dt className="font-display text-2xl text-fg tabular-nums">
+                  {stat.value}
+                </dt>
                 <dd className="mt-1 text-sm text-fg">{stat.label}</dd>
-                <dd className="font-mono text-[11px] tracking-wide text-faint">{stat.detail}</dd>
+                <dd className="font-mono text-[11px] tracking-wide text-faint">
+                  {stat.detail}
+                </dd>
                 <dd className="mt-3">
                   <a
                     href={stat.social.href}
@@ -128,7 +130,10 @@ export function Hero() {
                   >
                     {stat.social.label}
                     {!stat.social.href.startsWith("#") ? (
-                      <span aria-hidden="true" className="ml-1 font-mono text-faint">
+                      <span
+                        aria-hidden="true"
+                        className="ml-1 font-mono text-faint"
+                      >
                         ↗
                       </span>
                     ) : null}

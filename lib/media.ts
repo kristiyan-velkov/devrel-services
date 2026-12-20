@@ -2,10 +2,6 @@
 export const media = {
   logoBlack: "/logo-black.svg",
   logoWhite: "/logo-white.svg",
-  /** Official Bright Data wordmark — extracted from brightdata.com symbols_brd.svg#logo_main */
-  brightDataLogo: "/bright-data-logo.svg",
-  brightDataLogoLight: "/bright-data-logo-light.svg",
-  brightDataLogoDark: "/bright-data-logo-dark.svg",
   kristiyanPortrait: "/kristiyan-portrait.png",
   kristiyanSpeakerCard: "/kristiyan-speaker-card.png",
   kristiyanOnStage: "/kristiyan-on-stage.jpg",

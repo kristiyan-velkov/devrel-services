@@ -1,8 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Globe, { type GlobeMethods } from "react-globe.gl";
-import { cities, globeCityClusters, type CityId, type GlobeCityCluster } from "@/data/proposal";
+import {
+  cities,
+  globeCityClusters,
+  speakingStageTotals,
+  type CityId,
+  type GlobeCityCluster,
+} from "@/data/proposal";
 import { cn } from "@/lib/cn";
 
 type SpeakingStageMapProps = {
@@ -38,7 +51,9 @@ function subscribeTheme(onStoreChange: () => void) {
 }
 
 function getThemeSnapshot(): "light" | "dark" {
-  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  return document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
 }
 
 function getThemeServerSnapshot(): "light" | "dark" {
@@ -53,13 +68,20 @@ function escapeHtml(value: string): string {
     .replaceAll('"', "&quot;");
 }
 
-export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) {
+export function SpeakingStageMap({
+  city,
+  onSelectCity,
+}: SpeakingStageMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const onSelectCityRef = useRef(onSelectCity);
   const cityRef = useRef(city);
   const [size, setSize] = useState(480);
-  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot,
+  );
 
   onSelectCityRef.current = onSelectCity;
   cityRef.current = city;
@@ -77,6 +99,7 @@ export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) 
   }, []);
 
   const clusters = useMemo(() => globeCityClusters(), []);
+  const totals = useMemo(() => speakingStageTotals(), []);
   const selected = clusters.find((item) => item.cityId === city) ?? null;
 
   const htmlCities = useMemo((): HtmlCity[] => {
@@ -129,7 +152,10 @@ export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) 
     const place = cities.find((item) => item.id === city);
     if (!place) return;
     controls.autoRotate = false;
-    globe.pointOfView({ lat: place.lat + 4, lng: place.lon, altitude: 1.48 }, 900);
+    globe.pointOfView(
+      { lat: place.lat + 4, lng: place.lon, altitude: 1.48 },
+      900,
+    );
   }, [city, size]);
 
   const buildHtmlElement = useCallback((datum: object) => {
@@ -156,7 +182,9 @@ export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) 
       event.preventDefault();
       event.stopPropagation();
       const current = cityRef.current;
-      onSelectCityRef.current(current === marker.cityId ? "all" : marker.cityId);
+      onSelectCityRef.current(
+        current === marker.cityId ? "all" : marker.cityId,
+      );
     });
     return button;
   }, []);
@@ -165,12 +193,24 @@ export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) 
   const canvasHeight = Math.max(Math.round(size * 0.94), 320);
 
   return (
-    <div ref={containerRef} className="stage-globe-scene stage-globe-scene--embedded stage-globe-scene--hud h-full min-h-[380px]">
-      <div className="stage-globe-scene__aurora stage-globe-scene__aurora--soft" aria-hidden="true" />
+    <div
+      ref={containerRef}
+      className="stage-globe-scene stage-globe-scene--embedded stage-globe-scene--hud h-full min-h-[380px]"
+    >
+      <div
+        className="stage-globe-scene__aurora stage-globe-scene__aurora--soft"
+        aria-hidden="true"
+      />
       <div className="stage-globe-scene__stars" aria-hidden="true" />
 
-      <div className="stage-globe-scene__canvas stage-globe-scene__canvas--wide" style={{ height: canvasHeight }}>
-        <div className="stage-globe-scene__glow stage-globe-scene__glow--soft" aria-hidden="true" />
+      <div
+        className="stage-globe-scene__canvas stage-globe-scene__canvas--wide"
+        style={{ height: canvasHeight }}
+      >
+        <div
+          className="stage-globe-scene__glow stage-globe-scene__glow--soft"
+          aria-hidden="true"
+        />
         <Globe
           ref={globeRef}
           width={size}
@@ -229,21 +269,38 @@ export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) 
               <li key={name}>{name}</li>
             ))}
           </ul>
-          <button type="button" className="stage-globe-card__clear" onClick={() => onSelectCity("all")}>
+          <button
+            type="button"
+            className="stage-globe-card__clear"
+            onClick={() => onSelectCity("all")}
+          >
             Show all cities
           </button>
         </aside>
       ) : (
         <p className="stage-globe-legend">
-          {clusters.length} cities · {clusters.reduce((sum, item) => sum + item.count, 0)} conferences
+          {totals.cityCount} cities · {totals.conferenceCount} conferences
+          {totals.onlineCount > 0 ? (
+            <span className="text-faint">
+              {" "}
+              · {totals.onlineCount} online-only in the timeline
+            </span>
+          ) : null}
         </p>
       )}
 
-      <div className="stage-globe-scene__footer lg:hidden">
-        <div className="stage-globe-scene__chips" role="group" aria-label="Jump to city on globe">
+      <div className="stage-globe-scene__footer">
+        <div
+          className="stage-globe-scene__chips"
+          role="group"
+          aria-label="Jump to city on globe"
+        >
           <button
             type="button"
-            className={cn("stage-globe-chip", city === "all" && "stage-globe-chip--active")}
+            className={cn(
+              "stage-globe-chip",
+              city === "all" && "stage-globe-chip--active",
+            )}
             aria-pressed={city === "all"}
             onClick={() => onSelectCity("all")}
           >
@@ -253,9 +310,14 @@ export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) 
             <button
               key={place.cityId}
               type="button"
-              className={cn("stage-globe-chip", city === place.cityId && "stage-globe-chip--active")}
+              className={cn(
+                "stage-globe-chip",
+                city === place.cityId && "stage-globe-chip--active",
+              )}
               aria-pressed={city === place.cityId}
-              onClick={() => onSelectCity(city === place.cityId ? "all" : place.cityId)}
+              onClick={() =>
+                onSelectCity(city === place.cityId ? "all" : place.cityId)
+              }
             >
               {place.name}
               <span className="stage-globe-chip__count">{place.count}</span>
