@@ -34,10 +34,10 @@ export function Plans() {
       <div className="mx-auto site-wrap px-5 md:px-8">
         <SectionHeading
           id="choose"
-          index="02"
+          index="01"
           kicker="Plans"
           title="Choose your plan."
-          lede={`All prices are per month (${TERM_MONTHS}-month term). Each plan includes the previous one.`}
+          lede={`All prices are per month (${TERM_MONTHS}-month term, January – June 2027). Each plan includes the previous one. Plan 2 includes hands-on workshops.`}
         />
 
         <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Highlight a plan">
@@ -105,8 +105,8 @@ export function Plans() {
         >
           <table className="compare-table w-full min-w-[860px] text-left text-sm">
             <caption className="sr-only">
-              Comparison of Plan 1 Core, Plan 2 Growth, Plan 3 Pro and Plan 4 Elite for November 2026 to
-              March 2027. Green cells are included. Grey cells are not included.
+              Comparison of Plan 1 Core, Plan 2 Growth, Plan 3 Pro and Plan 4 Elite for January to
+              June 2027. Green cells are included. Grey cells are not included.
             </caption>
             <thead>
               <tr>
@@ -263,7 +263,7 @@ function PlanCard({
           </p>
         ) : (
           <p className="plan-card__save">
-            <span>Signed rate</span>
+            <span>Entry rate</span>
           </p>
         )}
         <p className="plan-card__summary">{plan.summary}</p>

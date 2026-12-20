@@ -70,7 +70,7 @@ export function PlansPrintSheet() {
       </table>
 
       <p className="plans-print__note">
-        Hackathon prize pools are provided by Bright Data and are not in the fee. Conference fees
+        Hackathon prize pools are provided by RocketRide and are not in the fee. Conference fees
         are fee-only. {identity.email}
       </p>
     </div>

@@ -24,16 +24,16 @@ export default function OpenGraphImage() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3 }}>
           <span>BULGARITECH EOOD</span>
-          <span style={{ color: "#0c3d8f" }}>PROPOSAL · NOT AN OFFICIAL BRIGHT DATA SITE</span>
+          <span style={{ color: "#0c3d8f" }}>PROPOSAL · BULGARITECH × ROCKETRIDE</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 28, color: "#0c3d8f", letterSpacing: 2 }}>DEVREL PARTNERSHIP</div>
           <div style={{ fontSize: 68, lineHeight: 1.02, fontWeight: 650, maxWidth: 980 }}>
-            {`Put Bright Data in front of ${formatContentSocialReachHeadline()} people.`}
+            {`Put RocketRide in front of ${formatContentSocialReachHeadline()} people.`}
           </div>
         </div>
         <div style={{ display: "flex", gap: 18, fontSize: 26 }}>
-          <span>Nov 2026 – Mar 2027</span>
+          <span>Jan – Jun 2027</span>
           <span style={{ color: "#0c3d8f" }}>
             Plan 2 Growth · {formatEur(growth.monthly)}/month · save {growth.savingPct}%
           </span>

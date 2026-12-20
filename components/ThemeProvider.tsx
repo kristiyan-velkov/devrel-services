@@ -46,6 +46,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
 
   useEffect(() => {
+    // Client hydration: align React state with the DOM/localStorage theme.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional post-hydration sync
     setThemeState(readTheme());
   }, []);
 

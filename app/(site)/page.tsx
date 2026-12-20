@@ -30,7 +30,8 @@ export default function HomePage() {
       <SectionRail />
       <p className="site-wrap hidden px-5 pt-6 text-sm print:block">
         {identity.company} ({identity.person}) — DevRel partnership proposal for {identity.counterparty}.{" "}
-        {identity.dateLabel}. {identity.termLong}. All prices EUR. Not an official Bright Data website.
+        {identity.dateLabel}. {identity.termLong}. All prices EUR. Commercial proposal via{" "}
+        {identity.company}.
       </p>
       <Hero />
       <Speaking />

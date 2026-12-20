@@ -1,19 +1,19 @@
-# BulgariTech × Bright Data — DevRel proposal
+# BulgariTech × RocketRide — DevRel proposal
 
-A single-page proposal from **Kristiyan Velkov / BulgariTech EOOD** to Bright Data Ltd. for a developer-relations partnership, **November 2026 – March 2027**.
+A multi-page proposal from **Kristiyan Velkov / BulgariTech EOOD** to **RocketRide** for a B2B developer-relations partnership, **January – June 2027** (3–6 month ongoing engagement).
 
-It is a commercial proposal. It is not an official Bright Data website, and it does not use Bright Data’s logo.
+It is a commercial proposal. It is not an official RocketRide website.
 
 ## Edit the numbers
 
 All copy, prices, plan quantities, the speaking record and the publishing calendar live in [`data/proposal.ts`](data/proposal.ts).
 
 - Change a unit price in `services` and the plan list value, saving and “per euro” figures update themselves.
-- Change a quantity in `planLines` the same way. Quantities are **totals for the five-month term**, and each plan includes the previous one.
-- Do not add withholding-tax or VAT calculations. Prices stay the gross EUR figures from the workbook.
+- Change a quantity in `planLines` the same way. Quantities are **totals for the six-month term**, and each plan includes the previous one.
+- Do not add withholding-tax or VAT calculations. Prices stay the gross EUR figures quoted.
 - Do not add testimonials, client logos or metrics that are not already in that file.
 
-`data/proposal.test.ts` checks the formulas and the figures from the November 2026 workbook. If you change a price on purpose, update the expected totals in that test.
+`data/proposal.test.ts` checks the formulas and the quoted figures. If you change a price on purpose, update the expected totals in that test.
 
 ```bash
 npm test
@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Plans live at `/plans`.
 
 ```bash
 npm run lint
@@ -35,7 +35,7 @@ npm run build
 
 ## Download PDF
 
-The **Download PDF** button opens the browser print dialog. The print stylesheet switches the page to a light A4 layout, expands the calendar months and prints the full à la carte catalogue. Choose “Save as PDF”.
+On `/plans`, **Export PDF** opens the browser print dialog for the scope comparison. Choose “Save as PDF”.
 
 ## Deploy on Vercel
 
@@ -48,6 +48,6 @@ The app is a static Next.js site (App Router). No database, no server actions.
 
 No secrets are required.
 
-## What’s on the page
+## What’s on `/plans`
 
-Hero, why Kristiyan, speaking record, the signed pilot, four cumulative plans (Plan 2 recommended), à la carte prices, the Nov 2026 – Mar 2027 calendar, the 15 November bonus, terms, and a mailto to `info.bulgaritech@gmail.com` with Plan 2 prefilled.
+Four cumulative plans (Plan 2 Growth recommended at **€9,500/month**), including hands-on workshops in Plan 2, RocketRide 4.0 / MCP / Agent Swarms deliverables, 2027 conference activations, and mailto CTAs to `info.bulgaritech@gmail.com` with RocketRide + Jan–Jun 2027 prefilled.

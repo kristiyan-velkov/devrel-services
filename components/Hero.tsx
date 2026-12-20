@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BrightDataLogo } from "@/components/BrightDataLogo";
 import { HeroGlobe } from "@/components/HeroGlobe";
 import { buttonClass } from "@/lib/buttons";
 import { media } from "@/lib/media";
@@ -21,15 +20,9 @@ export function Hero() {
       <div className="relative site-wrap grid gap-10 px-5 pt-16 pb-14 md:px-8 md:pt-24 lg:grid-cols-12 lg:pt-28">
         <div className="lg:col-span-7">
           <h1 className="max-w-xl font-display text-[2.7rem] leading-[0.98] text-fg sm:text-6xl lg:text-7xl">
-            <span className="sr-only">
-              Put Bright Data in front of {formatContentSocialReachHeadline()} people.
-            </span>
-            <span aria-hidden className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              Put
-              <BrightDataLogo decorative className="h-[0.82em] min-h-8 w-auto sm:min-h-9 lg:min-h-10" />
-              in front of
-            </span>{" "}
-            <span aria-hidden className="text-[var(--blue-strong)]">
+            Put{" "}
+            <span className="text-[var(--blue-strong)]">{identity.counterparty}</span> in front of{" "}
+            <span className="text-[var(--blue-strong)]">
               {formatContentSocialReachHeadline()} people.
             </span>
           </h1>
@@ -40,8 +33,8 @@ export function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
             I&apos;m <strong className="font-medium text-fg">{identity.person}</strong> — I help
             developer brands reach engineers through conference stages, newsletters, and
-            production-ready demos. This proposal outlines a five-month DevRel partnership with{" "}
-            {identity.counterparty} ({identity.termLong}).
+            production-ready demos. This proposal outlines a {identity.engagementLabel} with{" "}
+            {identity.counterparty} ({identity.termLong}) via {identity.company}.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {heroRoles.map((role) => (
@@ -62,8 +55,8 @@ export function Hero() {
             </Link>
           </div>
           <p className="mt-4 max-w-xl font-mono text-xs leading-relaxed text-faint">
-            Personal proposal from {identity.person}. Delivered via {identity.company}. Not an
-            official Bright Data website.
+            Personal proposal from {identity.person}. Delivered via {identity.company} for{" "}
+            {identity.counterparty}.
           </p>
         </div>
 

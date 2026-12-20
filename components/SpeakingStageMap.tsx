@@ -61,8 +61,10 @@ export function SpeakingStageMap({ city, onSelectCity }: SpeakingStageMapProps) 
   const [size, setSize] = useState(480);
   const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
 
-  onSelectCityRef.current = onSelectCity;
-  cityRef.current = city;
+  useEffect(() => {
+    onSelectCityRef.current = onSelectCity;
+    cityRef.current = city;
+  }, [onSelectCity, city]);
 
   useEffect(() => {
     const node = containerRef.current;

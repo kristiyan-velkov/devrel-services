@@ -17,13 +17,13 @@ export function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line/80 bg-card/90 backdrop-blur-md">
       <div className="site-wrap flex items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <a
+        <Link
           href="/"
           className="flex min-w-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
         >
           <BulgariTechLogo className="h-7 max-w-[11rem] sm:h-8" />
           <span className="sr-only">BulgariTech — proposal home</span>
-        </a>
+        </Link>
         <nav aria-label="Proposal" className="hidden items-center gap-5 lg:flex">
           {primaryNav.map((link) => {
             const active = navLinkIsActive(pathname, link);
