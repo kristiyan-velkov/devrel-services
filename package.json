@@ -10,6 +10,8 @@
     "test": "node --import ./scripts/register-proposal-hook.mjs --experimental-strip-types --test data/proposal.test.ts data/quote.test.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "framer-motion": "^14.9.0",
     "next": "16.4.3",
     "react": "19.3.0",
